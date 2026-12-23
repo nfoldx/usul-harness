@@ -10,40 +10,20 @@ description: >-
 
 # type-map
 
-Make each important term point at one authoritative definition, and say where it doesn't.
+Pin each important term to one authoritative definition, and expose where it drifts.
 Rationale: [S-TYPE-MAP](../../docs/lineage.md#s-type-map).
 
-## When to use
-- A term ("account", "amount", "user", "event time") appears across layers.
-- Before `spec-gates`, when the spec's nouns are not yet pinned down.
-
-## When not to use
-- Mechanical renames, formatting, or a single local variable.
-
 ## Inputs
-The term list (or a document to extract it from) and the repository.
+Term list (or document to extract it from) and the repository.
 
 ## Steps
-1. For each term, find its defining artifacts: type definitions, schemas,
-   migrations, API specs, documentation. Record file:line.
-2. Classify the term: one definition everywhere (stable); one word with several
-   meanings (ambiguous); a meaning that changed between layers or versions
-   (shifted). Do not force a one-to-one taxonomy where the code has none.
-3. For each usage, record the implied contract: units, ranges, nullability,
-   defaults, ordering, ownership, lifetime, locking, idempotency.
-4. Flag collisions: the same name with different units or nullability, or a
-   derived copy that may overwrite the authoritative value (M4).
+1. Locate defining artifacts (types, schemas, migrations, API specs, docs) with file:line.
+2. Classify each term: stable (one definition), ambiguous (several meanings), or shifted (changed across layers/versions). Do not force a 1:1 taxonomy.
+3. Record implied prerequisites: units, ranges, nullability, defaults, ordering, ownership, lifetime, locks, idempotency.
+4. Flag collisions: same name with different units/nullability, or a derived copy overwriting the authoritative value (M4).
 
 ## Output
-A table: term, authoritative definition (file:line), other meanings with
-locations, implied prerequisites, collisions. Proposed canonical names only if asked.
+Table (term, authoritative definition at file:line, other meanings, implied prerequisites, collisions). Propose canonical names only if asked.
 
-## Verification
-Each definition is opened and quoted verbatim, not inferred from naming.
-
-## Stop when
-Every listed term has one authoritative source or an explicit collision entry.
-
-## Bounded fallback
-If no authoritative definition exists, record `[UNWIRED GAP]` for that term and
-list the candidate definitions instead of choosing one.
+**Done when:** Every definition is quoted verbatim and every term has one source or an explicit collision.
+**Fallback:** If no authoritative definition exists, mark `[UNWIRED GAP]` and list candidates without picking one.

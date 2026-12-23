@@ -10,43 +10,21 @@ description: >-
 
 # witness-crew
 
-Separate the roles so no single agent both makes a claim and confirms it.
+Separate roles so no single agent both claims and confirms.
 Rationale: [S-WITNESS-CREW](../../docs/lineage.md#s-witness-crew).
 
-## When to use
-- The question is large enough that independent investigation adds value.
-- A build has several slices and an independent verifier is warranted.
-
-## When not to use
-- One file, one question, one quick edit.
-
 ## Inputs
-The question or the `stack-plan` slices; the repository.
+Question or `stack-plan` slices, and the repository.
 
 ## Steps
-1. Investigate: `evidence-pathfinder` traces facts. Give it the question only,
-   not your hypothesis.
-2. Challenge: `design-challenger` challenges the design or the findings.
-3. Implement (builds only): the main agent or a dedicated author implements one
-   slice at a time, in an isolated workspace when available.
-4. Verify: `independent-verifier` checks each slice. It did not write the code
-   and must not fix it.
-5. Reconcile. For conflicting findings: first check whether they concern
-   different revisions, environments, or scopes. If they truly conflict, weigh
-   current code and live state over older reports, recent over stale, specific
-   over general, and show the reasoning. Agents that read the same source count
-   as one witness.
+1. **Investigate:** `evidence-pathfinder` traces facts—pass the question only, not your hypothesis.
+2. **Challenge:** `design-challenger` challenges the design or findings.
+3. **Implement (builds only):** Author implements one slice at a time (isolated workspace when available).
+4. **Verify:** `independent-verifier` checks each slice without fixing it.
+5. **Reconcile:** First check if conflicts differ in revision, environment, or scope. Otherwise weigh current code/live state over older reports, recent over stale, specific over general. Same source read twice = one witness.
 
 ## Output
-Each role's findings, kept separate, then a reconciliation table: claim,
-witnesses, agreement, resolution, remaining doubt. Decisions stay with the human.
+Each role's output kept separate, then a reconciliation table (claim, witnesses, agreement, resolution, remaining doubt). Decisions stay with the human.
 
-## Verification
-Every reconciled claim lists its independent witnesses.
-
-## Stop when
-All claims are reconciled or explicitly left contested.
-
-## Bounded fallback
-If subagents are unavailable, run the roles sequentially yourself, label the
-loss of independence, and keep each role's output separate.
+**Done when:** Every reconciled claim lists independent witnesses and all claims are resolved or explicitly contested.
+**Fallback:** If subagents are unavailable, run roles sequentially yourself, label the loss of independence, and keep outputs separate.

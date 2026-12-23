@@ -9,8 +9,7 @@ import usul_check
 
 SKILLS = ["stress-test", "type-map", "untangle", "spec-gates", "stack-plan", "seam-tdd",
           "diff-vet", "witness-crew", "backpass"]
-SECTIONS = ["## When to use", "## When not to use", "## Inputs", "## Steps", "## Output",
-            "## Verification", "## Stop when", "## Bounded fallback"]
+SECTIONS = ["## Inputs", "## Steps", "## Output", "**Done when:**", "**Fallback:**"]
 WRITE_TOOLS = {"write_file", "edit_file", "write_to_file", "replace_file_content", "multi_replace_file_content"}
 CLOSING = ("The machine is constrained so that the human may remain free to exercise responsibility.")
 

@@ -12,37 +12,18 @@ description: >-
 Ground assumptions in reality first; ask the human only what the code cannot answer.
 Rationale: [S-STRESS-TEST](../../docs/lineage.md#s-stress-test).
 
-## When to use
-- A proposal, design note, ticket, or plan exists and has not been built yet.
-- The user asks "what's weakest here", "poke holes", "grill this".
-
-## When not to use
-- The code is already written: use `diff-vet`. A single-line fix: just check it.
-
 ## Inputs
-The proposal text or file; the repository; any stated constraints.
+Proposal text or file, repository, stated constraints.
 
 ## Steps
-1. List the proposal's premises as short claims (each one sentence).
-2. For each premise, search the code and tests for evidence (`rg -n`, `git grep -n`,
-   `jj file show`). Mark it established (file:line), contradicted (file:line), or
-   unresolved. Delegate long traces to `evidence-pathfinder`.
-3. Apply the three moves to what survives: `[UNPROVEN PREMISE]`,
-   `[COUNTEREXAMPLE]`, `[RIVAL DESIGN]` (or delegate to `design-challenger`).
-4. Rank by HARD INVARIANTS > CORE GOALS > POLISH.
-5. Ask the human only about unresolved premises that are genuine trade-offs or
-   facts outside the repository. Offer choices, not open-ended questions.
+1. List the proposal's premises as short one-sentence claims.
+2. Search code/tests (`rg -n`, `git grep -n`, `jj file show`). Mark each premise established (file:line), contradicted (file:line), or unresolved. Delegate long traces to `evidence-pathfinder`.
+3. Apply `[UNPROVEN PREMISE]`, `[COUNTEREXAMPLE]`, `[RIVAL DESIGN]` to surviving premises (or delegate to `design-challenger`).
+4. Rank: HARD INVARIANTS > CORE GOALS > POLISH.
+5. Ask the human only about unresolved trade-offs or facts outside the repo—offer choices, not open-ended questions.
 
 ## Output
-A table: premise, status, evidence, tier. Then the single least-supported
-assumption, the smallest probe that would settle it, and at most three questions.
+Table (premise, status, evidence, tier), single least-supported assumption, smallest settling probe, and at most three questions.
 
-## Verification
-Every "established" or "contradicted" row cites a location a human can open.
-
-## Stop when
-Each premise is established, contradicted, or explicitly handed to the human.
-
-## Bounded fallback
-If the repository is unavailable or too large to search in reasonable time,
-state the searched scope as `[0 MATCHES IN <scope>]` and ask for the relevant paths.
+**Done when:** Every premise is established (with file:line), contradicted (with file:line), or handed to the human.
+**Fallback:** If the repo is unavailable or too large, report `[0 MATCHES IN <scope>]` and ask for paths.

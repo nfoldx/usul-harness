@@ -12,38 +12,17 @@ description: >-
 Unify what is truly shared; keep separate what differs in a way that matters.
 Rationale: [S-UNTANGLE](../../docs/lineage.md#s-untangle).
 
-## When to use
-- Two or more similar functions, modules, or services are candidates for merging.
-- Two or more designs compete for the same goal.
-
-## When not to use
-- Mechanical renames or formatting. A single implementation with no sibling.
-
 ## Inputs
-The candidate implementations or design descriptions; their callers and tests.
+Candidate implementations or design descriptions, their callers, and their tests.
 
 ## Steps
-1. Align the candidates side by side. Remove lines that are identical in effect.
-2. For each remaining difference, determine whether it is incidental (naming,
-   ordering with no effect) or consequential (different contract, error
-   handling, units, concurrency, callers' expectations). Cite file:line.
-3. For consequential differences, find the caller or test that depends on each
-   behavior (`usul_witness.py callers`). A difference no caller depends on is a
-   candidate for unification; one a caller depends on is a hard divergence.
-4. For rival designs, apply `[RIVAL DESIGN]` in both directions and compare
-   against HARD INVARIANTS > CORE GOALS > POLISH.
+1. Align candidates side by side; strip lines identical in effect.
+2. Classify remaining differences as incidental (naming, no-op ordering) or consequential (contract, errors, units, concurrency, caller expectations) with file:line.
+3. Find the caller or test behind each consequential difference (`usul_witness.py callers`). Unused differences can unify; used ones are hard divergences.
+4. For rival designs, apply `[RIVAL DESIGN]` both ways and rank HARD INVARIANTS > CORE GOALS > POLISH.
 
 ## Output
-Two lists: Shared kernel (unify), Hard divergence (keep separate), each with
-evidence. Then a recommendation the human can accept or reject, with the
-caller that would break if the divergence were erased.
+Two lists—Shared kernel (unify) and Hard divergence (keep separate)—with evidence, plus a recommendation naming any caller broken by naive unification.
 
-## Verification
-Every "hard divergence" names a dependent caller or test.
-
-## Stop when
-Every difference is classified with evidence.
-
-## Bounded fallback
-If callers cannot be enumerated (dynamic dispatch, external consumers), mark the
-difference hard divergence by default and say why.
+**Done when:** Every difference is classified with evidence and every hard divergence names a dependent caller or test.
+**Fallback:** If callers cannot be enumerated (dynamic dispatch, external consumers), treat the difference as a hard divergence and say why.
