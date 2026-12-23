@@ -5,12 +5,11 @@ each entry states what it is cited for and how far it has been verified.
 
 **Verification status**
 
-- **verified text**: wording checked against the named source during research
-  (retrieved 2026-12-18).
-- **reference corroborated**: collection and number confirmed by more than one
-  independent secondary source; wording paraphrased; printed edition not checked.
-- **to verify**: cited from general scholarly knowledge or a single secondary
-  source; an [open research question](lineage.md#open-research-questions).
+| Status | Meaning |
+|---|---|
+| **verified text** | wording checked against the named source (retrieved 2026-12-18) |
+| **reference corroborated** | collection and number confirmed by 2+ independent secondary sources; wording paraphrased; printed edition not checked |
+| **to verify** | general scholarly knowledge or single secondary source; tracked in [open research questions](lineage.md#open-research-questions) |
 
 Research note: Qurʾān translations were retrieved from the quran.com public API
 (translation resource 20, "Saheeh International"). sunnah.com refused automated

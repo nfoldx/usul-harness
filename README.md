@@ -71,29 +71,18 @@ under them: verify the caller's contract; reproduce before repairing; check othe
 callers; never let derived state overwrite the source; prerequisites belong to
 the change.
 
-## Install locally
+## Install
 
 Nothing here installs itself, publishes, or changes your settings. Choose one:
 
-> [!WARNING]
-> A plugin named `usul-harness` is already installed globally on the machine this
-> was built on (`~/.gemini/config/plugins/usul-harness`, version 1.0.0). Plugin
-> names share one namespace; when two collide, one is dropped silently. Disable or
-> remove the existing one first, or evaluate this edition in a separate profile.
-> Copying over that directory would replace it — back it up first if you choose that.
+1. **From GitHub (recommended):**
+   ```text
+   agy plugin install https://github.com/nfoldx/usul-harness
+   ```
+2. **Workspace-scoped (for isolated evaluation):** copy this folder into a project as `.agents/plugins/usul-harness/`. It activates only in that project.
+3. **Local CLI or manual global install:** `agy plugin validate --strict ./usul-harness` then `agy plugin install ./usul-harness`, or copy to `~/.gemini/config/plugins/usul-harness/` (`%USERPROFILE%\.gemini\config\plugins\usul-harness\` on Windows).
 
-1. **Workspace-scoped (recommended for evaluation).** In a disposable project,
-   create `.agents/plugins/` and copy this directory into it as
-   `.agents/plugins/usul-harness/`. It activates only in that project.
-2. **CLI.** Where the Antigravity CLI is installed: `agy plugin validate --strict ./usul-harness`
-   then `agy plugin install ./usul-harness`. (The CLI was not available where
-   this edition was built; see [docs/platform.md](docs/platform.md).)
-3. **Global, manual.** Copy to `~/.gemini/config/plugins/usul-harness/`
-   (`%USERPROFILE%\.gemini\config\plugins\usul-harness\` on Windows).
-
-Requirements: Python 3.8+ as `python3` or `python` on `PATH`. `jj` and `git` are
-optional and detected. Hooks run with the plugin directory as working directory.
-After installing, run the [runtime checklist](evals/runtime-checklist.md).
+Requirements: Python 3.8+ (`python3` or `python` on `PATH`). `jj` and `git` are optional and detected automatically. After installing, run the [runtime checklist](evals/runtime-checklist.md).
 
 ## Check it yourself
 

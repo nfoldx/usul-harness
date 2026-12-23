@@ -1,57 +1,37 @@
 # Platform contract and compatibility
 
-What Usul relies on from Antigravity, where each fact came from, and what has
-not been verified. Retrieved 2026-12-18.
+What Usul relies on from Antigravity, where each fact came from, and what remains unverified. Retrieved 2026-12-18.
 
 ## Sources consulted
 
-| Source | What was used |
+| Source | Used for |
 |---|---|
-| [Build plugins](https://antigravity.google/docs/build-plugins) (public) | manifest schema, agent frontmatter, rules, hook events and responses, `agy plugin validate` |
+| [Build plugins](https://antigravity.google/docs/build-plugins) (public) | manifest schema, agent frontmatter, rules, hook events/responses, `agy plugin validate` |
 | [Plugins](https://antigravity.google/docs/plugins) (public) | installation locations, CLI subcommands |
-| Bundled customization guide in the local Antigravity installation (`agy-customizations/docs/hooks.md`, `plugins.md`, `skills.md`) | hook input/output contract, fail-open behavior, `PLUGIN_ROOT` / `PLUGIN_DATA` |
-| Local CLI help | **unavailable**: no `agy` executable on `PATH` on the build machine |
+| Local Antigravity customization guide (`agy-customizations/docs/hooks.md`, `plugins.md`, `skills.md`) | hook I/O contract, fail-open behavior, `PLUGIN_ROOT` / `PLUGIN_DATA` |
+| `agy` CLI | not installed in the reference test environment |
 
-## Facts relied on (as documented)
+## Documented host contract
 
-| Fact | Used by |
+| Contract | Used by |
 |---|---|
-| Manifest at `<root>/plugin.json`; schema has `additionalProperties: false`; no subtitle field; `name` kebab-case; `suggestedPrompts` ≤ 3 | `plugin.json`, [D-MANIFEST](lineage.md#d-manifest) |
-| Skills at `skills/<name>/SKILL.md`; frontmatter `name` equals directory; `description` 1–1024 chars | skills |
-| Agents at `agents/<name>.md`; frontmatter `name`, `description`, `model`, `subagent`, `mainAgent`, `tools`, `commandExecutionPolicy`, `skills`, `inheritMcp`, `inheritCustomizations` | agents |
+| Manifest at `<root>/plugin.json`; `additionalProperties: false`; no `subtitle`; kebab-case `name`; `suggestedPrompts` ≤ 3 | `plugin.json`, [D-MANIFEST](lineage.md#d-manifest) |
+| Skills at `skills/<name>/SKILL.md` (`name` = folder, `description` 1–1024 chars); agents at `agents/<name>.md` | skills, agents |
 | `rules/AGENTS.md` is always on; root `AGENTS.md` is ignored | kernel |
-| `hooks.json` at plugin root; named groups; `PreToolUse`/`PostToolUse` grouped with `matcher`; `SessionStart`/`PreInvocation`/`PostInvocation`/`Stop` flat | `hooks.json` |
-| Hook cwd is the plugin root; commands run via `sh -c` / `cmd /c`; JSON on stdin, JSON on stdout, exit 0 | `usul_hook.py` |
-| PreToolUse decisions `allow`, `deny`, `ask`, `force_ask`; `force_ask` ignores cached permissions | [D-APPROVAL](lineage.md#d-approval) |
-| SessionStart / PreInvocation return `injectSteps` with `systemMessage.systemMessage` | [D-ANCHOR](lineage.md#d-anchor), [D-ADVISORY](lineage.md#d-advisory) |
-| Native PostToolUse can return `overwriteResult` but cannot append | [D-ADVISORY](lineage.md#d-advisory) |
-| User/workspace hook failures (non-zero exit, timeout, invalid JSON) fail open | limitations |
-| `PLUGIN_DATA` is a persistent writable directory for installed plugins | [D-STATE](lineage.md#d-state) |
+| `hooks.json` at plugin root; `PreToolUse`/`PostToolUse` grouped with `matcher`; `SessionStart`/`PreInvocation`/`PostInvocation`/`Stop` flat | `hooks.json` |
+| Hook cwd = plugin root; runs via `sh -c` / `cmd /c`; JSON on stdin/stdout, exit 0; `PLUGIN_DATA` provides persistent writable storage | `usul_hook.py`, [D-STATE](lineage.md#d-state) |
+| `PreToolUse` decisions: `allow`, `deny`, `ask`, `force_ask` (ignores cached permissions); `SessionStart`/`PreInvocation` inject `systemMessage`; native `PostToolUse` can replace (`overwriteResult`) but not append | [D-APPROVAL](lineage.md#d-approval), [D-ANCHOR](lineage.md#d-anchor), [D-ADVISORY](lineage.md#d-advisory) |
+| User/workspace hook failures (crash, timeout, invalid JSON) fail open | [limitations.md](limitations.md) |
 
-## Gaps and assumptions
+## Open platform gaps
 
-1. **`{}` semantics.** The docs state that `decision` is optional and "defaults
-   to `allow`". Usul assumes an empty object means "this hook does not block",
-   leaving the host's own permission system in charge, and never emits `allow`
-   itself. If the default instead bypasses the host's permission prompts, every
-   "no opinion" result would auto-approve. **Unverified**; runtime checklist step 9.
-2. **`force_ask` honoring** across App, CLI, and IDE surfaces and versions: unverified.
-3. **Tool names.** The matcher uses tool names observed in this environment
-   (`run_command`, `write_file`, `edit_file`, `call_mcp_tool`) plus documented
-   variants. Other surfaces may name tools differently; unmatched tools are not classified.
-4. **Argument keys.** The classifier accepts several key spellings
-   (`CommandLine`, `command`, `Path`, `TargetFile`, …). The exact payload per
-   surface is unverified.
-5. **`agy plugin validate`** could not be run. [`usul_check.py manifest`](../scripts/usul_check.py)
-   transcribes the published rules; it is not the real loader.
-6. **Portable (Agent Plugins 1.1.0) hooks** are not used; Usul uses the native format.
-7. **Name collision** with an existing global `usul-harness` plugin on the build machine.
-8. **Runtime verification:** not performed. The plugin was not installed into a
-   live Antigravity session, because that requires the author's choice about the
-   existing plugin of the same name.
+1. **`{}` semantics (unverified):** Docs say `decision` "defaults to `allow`". Usul assumes `{}` means "do not block" and defers to host permissions, and never emits `allow`. Verify via [runtime checklist](../evals/runtime-checklist.md) step 9.
+2. **`force_ask` across surfaces:** Honoring across App, CLI, and IDE versions is unverified.
+3. **Tool & argument names:** Matcher covers observed tools (`run_command`, `write_file`, `edit_file`, `call_mcp_tool`, and documented variants) and key spellings (`CommandLine`, `command`, `Path`, `TargetFile`, …). Other surfaces may differ; unmatched tools are not classified.
+4. **`agy plugin validate`:** Not run; [`usul_check.py manifest`](../scripts/usul_check.py) checks the published schema but is not the real loader.
+5. **Live runtime:** Plugin discovery (`GetAllPlugins`: 9 skills, 3 agents, 1 rule, hooks) and `PreInvocation` advisories have been observed in Antigravity App; full interactive `PreToolUse` / `SessionStart` verification still lives in the [runtime checklist](../evals/runtime-checklist.md).
+6. **Hook format:** Uses native `hooks.json`, not Agent Plugins 1.1.0 portable hooks.
 
-## Versions on the build machine
+## Reference test environment
 
-Windows; Python 3.10.11 (`python3` and `python`); Git 2.37.2.windows.2;
-jj 0.33.0; Antigravity App installed (version not queried); `agy` CLI absent;
-`rg` absent (tests do not need it).
+Windows; Python 3.10.11 (`python3` and `python`); Git 2.37.2.windows.2; jj 0.33.0; `agy` CLI and `rg` absent.
