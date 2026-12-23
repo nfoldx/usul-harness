@@ -1,0 +1,15 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "usul-harness",
+  "displayName": "Usul — Evidence-First Engineering Harness",
+  "version": "0.1.0",
+  "description": "Trace claims to source, challenge designs with counterexamples, and check whether passing tests exercise the behavior that matters. Keep consequential decisions in human hands.",
+  "logo": "assets/logo.jpg",
+  "repository": "https://github.com/nfoldx/usul-harness",
+  "suggestedPrompts": [
+    "Which assumption in this design is least supported?",
+    "Show me a passing test that could conceal a broken contract.",
+    "Trace this value from input to output, including the fallback."
+  ],
+  "keywords": ["evidence", "testing", "code-review", "jujutsu", "git", "traceability"]
+}
