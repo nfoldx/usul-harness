@@ -15,8 +15,8 @@ A passing trace check proves connectivity, not fidelity: it cannot tell
 whether a mechanism still serves the purpose its entry describes. That needs
 a human reading the entry and the code together.
 
-why: docs/lineage.md#d-trace
-why: docs/lineage.md#d-manifest
+why: docs/lineage.md#mech-trace
+why: docs/lineage.md#mech-manifest
 """
 
 import argparse
@@ -26,17 +26,30 @@ import os
 import re
 import sys
 
-ID_RE = r"[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*"
+PREFIX_KIND = {
+    "COMMIT": "commitment",
+    "MAXIM": "maxim",
+    "METHOD": "method",
+    "MECH": "mechanism",
+    "SKILL": "skill",
+    "AGENT": "agent",
+}
+PREFIX_ALT = "|".join(PREFIX_KIND)
+ID_RE = r"(?:" + PREFIX_ALT + r")-[A-Z0-9]+(?:-[A-Z0-9]+)*"
 ANCHOR_LINE = re.compile(r'^<a id="([a-z0-9-]+)"></a>\s*$')
+INLINE_HEADING = re.compile(r'^(#{2,4})\s+<a id="([a-z0-9-]+)"></a>\s*(' + ID_RE + r')\s+[—-]\s+(.+?)\s*$')
 HEADING = re.compile(r"^(#{2,4})\s+(" + ID_RE + r")\s+[—-]\s+(.+?)\s*$")
+DEFAULTS_LINE = re.compile(r"^<!--\s*defaults:\s*(.+?)\s*-->$")
+TABLE_ROW = re.compile(r'^\|\s*<a id="([a-z0-9-]+)"></a>\s*(' + ID_RE + r')\s*\|(.+)\|\s*$')
 FIELD = re.compile(r"^- \*\*([A-Za-z ]+):\*\*\s*(.*)$")
 LINK = re.compile(r"(?<!!)\[([^\]]*)\]\(([^)\s]+)\)")
 WITNESS_TOKEN = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)|`([A-Za-z_][\w.]*)`")
 REF_ANCHOR = re.compile(r"lineage\.md#([a-z0-9-]+)")
 REF_WITNESS = re.compile(r"Witness for (" + ID_RE + r")")
+BRACKET_ID = re.compile(r"\[(" + ID_RE + r")\]")
 GENERIC_REF = re.compile(r"lineage\.md(?!#)")
 
-KINDS = {"principle", "maxim", "rationale", "mechanism", "skill", "agent", "rule-group"}
+STATUS_KINDS = {"mechanism", "skill", "agent"}
 STATUSES = {"enforced", "advisory", "planned", "unsupported"}
 IMPLEMENTED = {"enforced", "advisory"}
 SKIP_DIRS = {".git", ".jj", "__pycache__", "node_modules", ".venv", "venv"}
@@ -61,7 +74,7 @@ def _rel(root, path):
 
 
 def slugify(heading):
-    text = heading.strip().lower()
+    text = re.sub(r"<[^>]+>", "", heading).strip().lower()
     text = re.sub(r"[^\w\- ]", "", text, flags=re.UNICODE)
     return text.replace(" ", "-")
 
@@ -83,34 +96,37 @@ def anchors_of(text):
     return found
 
 
+def _kind_of(eid):
+    return PREFIX_KIND.get(eid.split("-", 1)[0], "")
+
+
+def _parse_defaults(raw):
+    out = {}
+    for part in raw.split(";"):
+        if "=" in part:
+            k, v = part.split("=", 1)
+            out[k.strip().lower()] = v.strip()
+    return out
+
+
 # ---------------------------------------------------------------- lineage
 
 def parse_lineage(path):
     entries, findings, order = {}, [], []
     lines = _read(path).splitlines()
+    section_defaults = {}
+    table_cols = []
     i = 0
-    while i < len(lines):
-        m = ANCHOR_LINE.match(lines[i])
-        if not m:
-            i += 1
-            continue
-        anchor = m.group(1)
-        j = i + 1
-        while j < len(lines) and not lines[j].strip():
-            j += 1
-        h = HEADING.match(lines[j]) if j < len(lines) else None
-        if not h:
-            i += 1
-            continue
-        level, eid, title = len(h.group(1)), h.group(2), h.group(3)
-        fields = {}
-        k = j + 1
-        while k < len(lines) and not ANCHOR_LINE.match(lines[k]) and not re.match(r"^#{1,%d}\s" % level, lines[k]):
-            f = FIELD.match(lines[k])
-            if f:
-                fields[f.group(1).strip().lower()] = f.group(2).strip()
-            k += 1
-        where = "docs/lineage.md:%d" % (j + 1)
+
+    def record(eid, anchor, title, fields, where):
+        kind = _kind_of(eid)
+        if kind and "kind" not in fields:
+            fields["kind"] = kind
+        if "status" not in fields and "status" in section_defaults and kind in STATUS_KINDS:
+            fields["status"] = section_defaults["status"]
+        if "witness" in section_defaults and kind in STATUS_KINDS:
+            existing = fields.get("witnesses", "")
+            fields["witnesses"] = (section_defaults["witness"] + "; " + existing).strip("; ")
         if anchor != eid.lower():
             findings.append(Finding("E001", where, "anchor %r does not match ID %s" % (anchor, eid)))
         if eid in entries:
@@ -118,8 +134,73 @@ def parse_lineage(path):
         else:
             entries[eid] = {"id": eid, "anchor": anchor, "title": title, "fields": fields, "where": where}
             order.append(eid)
+
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith("## "):
+            section_defaults = {}
+            table_cols = []
+            i += 1
+            continue
+        dm = DEFAULTS_LINE.match(line.strip())
+        if dm:
+            section_defaults.update(_parse_defaults(dm.group(1)))
+            i += 1
+            continue
+        if line.startswith("|") and i + 1 < len(lines) and re.match(r"^\|[\s:|-]+\|\s*$", lines[i + 1]):
+            table_cols = [c.strip().lower() for c in line.strip().strip("|").split("|")]
+            i += 2
+            continue
+        tm = TABLE_ROW.match(line)
+        if tm and table_cols:
+            anchor, eid = tm.group(1), tm.group(2)
+            cells = [c.strip() for c in tm.group(3).split("|")]
+            fields = {}
+            title = eid
+            for col, val in zip(table_cols[1:], cells):
+                if col in ("title", "purpose", "summary"):
+                    title = val
+                elif col == "component":
+                    fields["components"] = val
+                elif col == "eval":
+                    fields["witnesses"] = val
+                elif col in ("key limit", "limit"):
+                    fields["limits"] = val
+                else:
+                    fields[col] = val
+            record(eid, anchor, title, fields, "docs/lineage.md:%d" % (i + 1))
+            i += 1
+            continue
+        im = INLINE_HEADING.match(line)
+        if im:
+            level, anchor, eid, title = len(im.group(1)), im.group(2), im.group(3), im.group(4)
+            j = i
+        else:
+            am = ANCHOR_LINE.match(line)
+            if not am:
+                i += 1
+                continue
+            anchor = am.group(1)
+            j = i + 1
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            hm = HEADING.match(lines[j]) if j < len(lines) else None
+            if not hm:
+                i += 1
+                continue
+            level, eid, title = len(hm.group(1)), hm.group(2), hm.group(3)
+        fields = {}
+        k = j + 1
+        while (k < len(lines) and not ANCHOR_LINE.match(lines[k]) and not INLINE_HEADING.match(lines[k])
+               and not re.match(r"^#{1,%d}\s" % level, lines[k])):
+            f = FIELD.match(lines[k])
+            if f:
+                fields[f.group(1).strip().lower()] = f.group(2).strip()
+            k += 1
+        record(eid, anchor, title, fields, "docs/lineage.md:%d" % (j + 1))
         i = k
-    anchors = [ANCHOR_LINE.match(l).group(1) for l in lines if ANCHOR_LINE.match(l)]
+
+    anchors = re.findall(r'<a id="([a-z0-9-]+)"></a>', _read(path))
     for a in sorted(set(x for x in anchors if anchors.count(x) > 1)):
         findings.append(Finding("E001", "docs/lineage.md", "duplicate anchor id %r" % a))
     return entries, order, findings
@@ -134,6 +215,18 @@ def parse_witnesses(text):
         elif current is not None:
             current["names"].append(m.group(2))
     return groups
+
+
+def _derive_evidence(fields):
+    if fields.get("evidence"):
+        return fields["evidence"]
+    groups = parse_witnesses(fields.get("witnesses", ""))
+    parts = []
+    if any(g["path"].endswith(".py") for g in groups):
+        parts.append("automated")
+    if any(g["path"].endswith(".md") for g in groups):
+        parts.append("manual rubric in evals/")
+    return "; ".join(parts)
 
 
 def _ids_in(text, by_anchor):
@@ -164,7 +257,7 @@ def _policy_ids(path):
 
 
 def _test_docs(path):
-    """{test_name: docstring} for every test function in a file."""
+    """{test_name: (docstring, lineno)} for every test function in a file."""
     out = {}
     try:
         tree = ast.parse(_read(path))
@@ -232,11 +325,11 @@ def check_trace(root, exclude=("tests/fixtures",)):
     for eid in order:
         e = entries[eid]
         f, where = e["fields"], e["where"]
-        kind = f.get("kind", "").split()[0] if f.get("kind") else ""
-        if kind not in KINDS:
-            findings.append(Finding("E011", where, "%s has invalid or missing Kind %r" % (eid, f.get("kind"))))
+        kind = f.get("kind", "")
+        if kind not in PREFIX_KIND.values():
+            findings.append(Finding("E011", where, "%s has unknown prefix/kind %r" % (eid, kind)))
         status = f.get("status", "").split()[0].strip(".;,") if f.get("status") else ""
-        if kind in ("mechanism", "skill", "agent", "rule-group"):
+        if kind in STATUS_KINDS:
             if status not in STATUSES:
                 findings.append(Finding("E011", where, "%s has invalid or missing Status %r" % (eid, f.get("status"))))
             stats["status"][status] = stats["status"].get(status, 0) + 1
@@ -246,9 +339,9 @@ def check_trace(root, exclude=("tests/fixtures",)):
         for m in LINK.finditer(f.get("components", "")):
             comp = os.path.normpath(os.path.join(docs_dir, m.group(2).partition("#")[0]))
             if not os.path.exists(comp):
-                continue  # reported as E002 by the link scan
+                continue
             if comp.endswith(NO_COMMENT_FORMATS):
-                continue  # JSON cannot carry comments; reverse link lives in the script it invokes
+                continue
             text = _read(comp)
             ids = _ids_in(text, by_anchor)
             if comp.endswith(".py"):
@@ -285,7 +378,6 @@ def check_trace(root, exclude=("tests/fixtures",)):
                     findings.append(Finding("E004", where, "manual witness %s does not reference %s"
                                             % (_rel(root, wpath), eid)))
 
-    # Reverse direction: every component points at a specific, existing entry.
     def reverse(path, required, specific=None):
         text = _read(path)
         rel = _rel(root, path)
@@ -307,11 +399,11 @@ def check_trace(root, exclude=("tests/fixtures",)):
     for name in sorted(os.listdir(skills_dir)) if os.path.isdir(skills_dir) else []:
         p = os.path.join(skills_dir, name, "SKILL.md")
         if os.path.exists(p):
-            reverse(p, True, "S-" + name.upper())
+            reverse(p, True, "SKILL-" + name.upper())
     agents_dir = os.path.join(root, "agents")
     for name in sorted(os.listdir(agents_dir)) if os.path.isdir(agents_dir) else []:
         if name.endswith(".md"):
-            reverse(os.path.join(agents_dir, name), True, "A-" + name[:-3].upper())
+            reverse(os.path.join(agents_dir, name), True, "AGENT-" + name[:-3].upper())
     rules = os.path.join(root, "rules", "AGENTS.md")
     if os.path.exists(rules):
         text = reverse(rules, True)
@@ -323,11 +415,11 @@ def check_trace(root, exclude=("tests/fixtures",)):
     for name in sorted(os.listdir(scripts_dir)) if os.path.isdir(scripts_dir) else []:
         if name.endswith(".py"):
             p = os.path.join(scripts_dir, name)
-            reverse(p, True)
+            text = reverse(p, True)
             ids, missing = _policy_ids(p)
-            for i in sorted(ids):
+            for i in sorted(ids | set(BRACKET_ID.findall(text))):
                 if i not in entries:
-                    findings.append(Finding("E007", _rel(root, p), "decision bound to unknown ID %s" % i))
+                    findings.append(Finding("E007", _rel(root, p), "script references unknown ID %s" % i))
             for line in missing:
                 findings.append(Finding("E008", "%s:%d" % (_rel(root, p), line), "decision without a rationale ID"))
     tests_dir = os.path.join(root, "tests")
@@ -360,7 +452,7 @@ def _chain(entries, by_anchor, eid, seen=None):
 
 
 def show(root, eid, out=sys.stdout):
-    entries, _, _ = parse_lineage(os.path.join(root, "docs", "lineage.md"))
+    entries, order, _ = parse_lineage(os.path.join(root, "docs", "lineage.md"))
     by_anchor = {e["anchor"]: k for k, e in entries.items()}
     if eid not in entries:
         out.write("unknown ID %s\n" % eid)
@@ -368,12 +460,18 @@ def show(root, eid, out=sys.stdout):
     e = entries[eid]
     f = e["fields"]
     chain = _chain(entries, by_anchor, eid)
+    served_by = [k for k in order if e["anchor"] in re.findall(r"\(#([a-z0-9-]+)\)", entries[k]["fields"].get("serves", ""))]
     out.write("%s — %s  (%s)\n" % (eid, e["title"], e["where"]))
     out.write("  Purpose chain : %s\n" % "  <-  ".join("%s %s" % (c, entries[c]["title"]) for c in chain))
-    for key in ("kind", "status", "commitment", "statement", "inspiration", "decision", "decisions",
-                "informs", "components", "witnesses", "evidence", "limits"):
+    if served_by:
+        out.write("  Served by     : %s\n" % ", ".join(served_by))
+    for key in ("kind", "status", "commitment", "statement", "inspiration", "decision",
+                "components", "witnesses", "limits"):
         if f.get(key):
             out.write("  %-14s: %s\n" % (key.capitalize(), re.sub(r"\]\([^)]*\)", "]", f[key])))
+    ev = _derive_evidence(f)
+    if ev:
+        out.write("  %-14s: %s\n" % ("Evidence", ev))
     return 0
 
 
