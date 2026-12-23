@@ -5,6 +5,8 @@
   "version": "0.1.0",
   "description": "Trace claims to source, challenge designs with counterexamples, and check whether passing tests exercise the behavior that matters. Keep consequential decisions in human hands.",
   "logo": "assets/logo.jpg",
+  "author": "nfoldx",
+  "homepage": "https://github.com/nfoldx/usul-harness",
   "repository": "https://github.com/nfoldx/usul-harness",
   "license": "MIT",
   "suggestedPrompts": [
