@@ -21,7 +21,7 @@ def jj_op_count(repo, env):
 @unittest.skipUnless(HAVE_GIT, "git not on PATH")
 class GitOnly(unittest.TestCase):
     def test_clean_dirty_detached_unborn(self):
-        """Witness for D-VCS: Git-only states are reported without assuming a branch name."""
+        """Witness for MECH-VCS: Git-only states are reported without assuming a branch name."""
         with TempDir() as tmp:
             env = isolated_env(tmp)
             repo = git_repo(tmp, env)
@@ -38,7 +38,7 @@ class GitOnly(unittest.TestCase):
             self.assertIn("no commits yet", usul_vcs.format_anchor(info))
 
     def test_conflicted_merge(self):
-        """Witness for D-VCS: conflicted paths and an in-progress merge are surfaced."""
+        """Witness for MECH-VCS: conflicted paths and an in-progress merge are surfaced."""
         with TempDir() as tmp:
             env = isolated_env(tmp)
             repo = git_repo(tmp, env)
@@ -55,7 +55,7 @@ class GitOnly(unittest.TestCase):
             self.assertIn("CONFLICTED", usul_vcs.format_anchor(info))
 
     def test_anchor_does_not_touch_the_index(self):
-        """Witness for D-VCS: `git status` runs without optional locks, so the index
+        """Witness for MECH-VCS: `git status` runs without optional locks, so the index
         file is not rewritten by the anchor."""
         with TempDir() as tmp:
             env = isolated_env(tmp)
@@ -70,7 +70,7 @@ class GitOnly(unittest.TestCase):
 @unittest.skipUnless(HAVE_JJ, "jj not on PATH")
 class Jujutsu(unittest.TestCase):
     def test_jj_backed_and_colocated(self):
-        """Witness for D-VCS: jj-backed and colocated repositories are both recognized,
+        """Witness for MECH-VCS: jj-backed and colocated repositories are both recognized,
         and a change ID is reported separately from the commit ID."""
         with TempDir() as tmp:
             env = isolated_env(tmp)
@@ -88,7 +88,7 @@ class Jujutsu(unittest.TestCase):
             self.assertIn("not a Git commit SHA", usul_vcs.format_anchor(info))
 
     def test_jj_conflict_reported_and_op_log_untouched(self):
-        """Witness for D-VCS: a conflicted jj change is reported, and the anchor adds
+        """Witness for MECH-VCS: a conflicted jj change is reported, and the anchor adds
         no operation to the jj operation log (no snapshot)."""
         with TempDir() as tmp:
             env = isolated_env(tmp)
@@ -114,7 +114,7 @@ class Jujutsu(unittest.TestCase):
 
 class Degraded(unittest.TestCase):
     def test_non_repository(self):
-        """Witness for D-VCS: outside a repository the anchor says so and advises
+        """Witness for MECH-VCS: outside a repository the anchor says so and advises
         against initializing one without consent."""
         with TempDir() as tmp:
             if usul_vcs.find_roots(tmp) != (None, None, None):
@@ -124,7 +124,7 @@ class Degraded(unittest.TestCase):
             self.assertIn("without consent", usul_vcs.format_anchor(info))
 
     def test_missing_tools(self):
-        """Witness for D-VCS: a repository with the tool missing degrades to a note."""
+        """Witness for MECH-VCS: a repository with the tool missing degrades to a note."""
         with TempDir() as tmp:
             os.makedirs(os.path.join(tmp, "r", ".jj"))
             os.makedirs(os.path.join(tmp, "g", ".git"))
@@ -135,7 +135,7 @@ class Degraded(unittest.TestCase):
             self.assertIn("workspace path unavailable", usul_vcs.anchor(os.path.join(tmp, "missing"))["notes"])
 
     def test_file_uri_and_bad_paths(self):
-        """Witness for D-ANCHOR: file:// URIs are accepted and absent paths degrade."""
+        """Witness for MECH-ANCHOR: file:// URIs are accepted and absent paths degrade."""
         with TempDir() as tmp:
             uri = "file:///" + tmp.replace("\\", "/").lstrip("/")
             self.assertEqual(os.path.normcase(usul_vcs.anchor(uri)["path"]), os.path.normcase(tmp))

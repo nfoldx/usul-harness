@@ -55,18 +55,18 @@ about itself is backed by a test you can run or a scenario you can repeat. The
 reasons behind each choice — the four commitments, five maxims, the classical
 methods that inspired them, and their limits — are in the authorial charter and
 design record, [docs/lineage.md](docs/lineage.md). Why this section is here, and
-why routine output stays plain: [D-PURPOSE](docs/lineage.md#d-purpose).
+why routine output stays plain: [MECH-PURPOSE](docs/lineage.md#mech-purpose).
 
 ## The four commitments
 
 | | Commitment | In practice |
 |---|---|---|
-| [P1](docs/lineage.md#p1) | **Hard System Constraints** | Destructive operations and secrets always prompt; state never holds commands or contents; hooks never authorize. |
-| [P2](docs/lineage.md#p2) | **Zero Mechanical Toil** | Reads pass silently; checks and evidence gathering are scripted; advisories appear once. |
-| [P3](docs/lineage.md#p3) | **Deliberate Friction** | Publication stops for an informed choice; cached consent does not carry over; refusal is free. |
-| [P4](docs/lineage.md#p4) | **Evidence Over Opaque Answers** | File-and-line evidence, scoped negative results, no invented probabilities. |
+| [COMMIT-CONSTRAINTS](docs/lineage.md#commit-constraints) | **Hard System Constraints** | Destructive operations and secrets always prompt; state never holds commands or contents; hooks never authorize. |
+| [COMMIT-TOIL](docs/lineage.md#commit-toil) | **Zero Mechanical Toil** | Reads pass silently; checks and evidence gathering are scripted; advisories appear once. |
+| [COMMIT-FRICTION](docs/lineage.md#commit-friction) | **Deliberate Friction** | Publication stops for an informed choice; cached consent does not carry over; refusal is free. |
+| [COMMIT-EVIDENCE](docs/lineage.md#commit-evidence) | **Evidence Over Opaque Answers** | File-and-line evidence, scoped negative results, no invented probabilities. |
 
-Five engineering maxims ([M1–M5](docs/lineage.md#five-engineering-maxims)) sit
+Five engineering maxims ([MAXIM-INTENT–MAXIM-PREREQS](docs/lineage.md#five-engineering-maxims)) sit
 under them: verify the caller's contract; reproduce before repairing; check other
 callers; never let derived state overwrite the source; prerequisites belong to
 the change.
@@ -89,7 +89,7 @@ Requirements: Python 3.8+ (`python3` or `python` on `PATH`). `jj` and `git` are 
 ```text
 python3 -B -m unittest discover -s tests -v      # 50+ automated tests, disposable temp repos
 python3 -B scripts/usul_check.py all             # traceability + manifest checks
-python3 -B scripts/usul_check.py show D-APPROVAL # forward trace: purpose -> test -> limits
+python3 -B scripts/usul_check.py show MECH-APPROVAL # forward trace: purpose -> test -> limits
 python3 -B scripts/usul_check.py from-test tests/test_witness.py::test_masked_converter_end_to_end
 python3 -B scripts/usul_bench.py 21 --shell      # hook latency as the host pays it
 ```
@@ -107,7 +107,7 @@ rules/AGENTS.md        compact always-on kernel
 agents/                evidence-pathfinder, design-challenger, independent-verifier
 skills/                nine on-demand skills
 scripts/               usul_hook, usul_policy, usul_vcs, usul_witness, usul_release, usul_check, usul_bench
-examples/              masked-converter (P4), shared-boundary (M3)
+examples/              masked-converter (COMMIT-EVIDENCE), shared-boundary (MAXIM-CALLERS)
 tests/                 unittest suite (stdlib only)
 evals/                 manual behavioral scenarios and the runtime checklist
 docs/                  lineage (charter + design record), sources, architecture, platform, limitations

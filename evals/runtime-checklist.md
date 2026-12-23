@@ -1,9 +1,9 @@
 # Runtime checklist (real Antigravity session)
 
-Witness for D-APPROVAL ([rationale](../docs/lineage.md#d-approval)),
-D-ANCHOR ([rationale](../docs/lineage.md#d-anchor)),
-D-ADVISORY ([rationale](../docs/lineage.md#d-advisory)), and
-D-KERNEL ([rationale](../docs/lineage.md#d-kernel)).
+Witness for MECH-APPROVAL ([rationale](../docs/lineage.md#mech-approval)),
+MECH-ANCHOR ([rationale](../docs/lineage.md#mech-anchor)),
+MECH-ADVISORY ([rationale](../docs/lineage.md#mech-advisory)), and
+MECH-KERNEL ([rationale](../docs/lineage.md#mech-kernel)).
 Parsing and unit tests are not runtime verification.
 
 Run only after the author has chosen an installation method (see the README)

@@ -39,7 +39,7 @@ class ReleasePreview(unittest.TestCase):
         return env, remote, repo
 
     def test_preview_shows_what_would_change_and_publishes_nothing(self):
-        """Witness for D-RELEASE: the preview lists the exact action, scope,
+        """Witness for MECH-RELEASE: the preview lists the exact action, scope,
         consequence and reversibility, runs the human's verification command, and
         leaves the remote untouched."""
         with TempDir() as tmp:
@@ -53,7 +53,7 @@ class ReleasePreview(unittest.TestCase):
             self.assertEqual(run(["git", "for-each-ref"], remote, env).stdout, before)
 
     def test_blockers_stop_the_preview(self):
-        """Witness for D-RELEASE: a dirty tree or failing verification is a blocker,
+        """Witness for MECH-RELEASE: a dirty tree or failing verification is a blocker,
         reported rather than worked around."""
         with TempDir() as tmp:
             env, remote, repo = self._setup(tmp)
@@ -66,7 +66,7 @@ class ReleasePreview(unittest.TestCase):
 
 class NoPublishCapability(unittest.TestCase):
     def test_there_is_no_publish_command(self):
-        """Witness for D-RELEASE: publication is structurally absent: no subcommand,
+        """Witness for MECH-RELEASE: publication is structurally absent: no subcommand,
         and no VCS call in the module passes a publishing verb."""
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             usul_release.main(["publish"])

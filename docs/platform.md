@@ -15,12 +15,12 @@ What Usul relies on from Antigravity, where each fact came from, and what remain
 
 | Contract | Used by |
 |---|---|
-| Manifest at `<root>/plugin.json`; `additionalProperties: false`; no `subtitle`; kebab-case `name`; `suggestedPrompts` ≤ 3 | `plugin.json`, [D-MANIFEST](lineage.md#d-manifest) |
+| Manifest at `<root>/plugin.json`; `additionalProperties: false`; no `subtitle`; kebab-case `name`; `suggestedPrompts` ≤ 3 | `plugin.json`, [MECH-MANIFEST](lineage.md#mech-manifest) |
 | Skills at `skills/<name>/SKILL.md` (`name` = folder, `description` 1–1024 chars); agents at `agents/<name>.md` | skills, agents |
 | `rules/AGENTS.md` is always on; root `AGENTS.md` is ignored | kernel |
 | `hooks.json` at plugin root; `PreToolUse`/`PostToolUse` grouped with `matcher`; `SessionStart`/`PreInvocation`/`PostInvocation`/`Stop` flat | `hooks.json` |
-| Hook cwd = plugin root; runs via `sh -c` / `cmd /c`; JSON on stdin/stdout, exit 0; `PLUGIN_DATA` provides persistent writable storage | `usul_hook.py`, [D-STATE](lineage.md#d-state) |
-| `PreToolUse` decisions: `allow`, `deny`, `ask`, `force_ask` (ignores cached permissions); `SessionStart`/`PreInvocation` inject `systemMessage`; native `PostToolUse` can replace (`overwriteResult`) but not append | [D-APPROVAL](lineage.md#d-approval), [D-ANCHOR](lineage.md#d-anchor), [D-ADVISORY](lineage.md#d-advisory) |
+| Hook cwd = plugin root; runs via `sh -c` / `cmd /c`; JSON on stdin/stdout, exit 0; `PLUGIN_DATA` provides persistent writable storage | `usul_hook.py`, [MECH-STATE](lineage.md#mech-state) |
+| `PreToolUse` decisions: `allow`, `deny`, `ask`, `force_ask` (ignores cached permissions); `SessionStart`/`PreInvocation` inject `systemMessage`; native `PostToolUse` can replace (`overwriteResult`) but not append | [MECH-APPROVAL](lineage.md#mech-approval), [MECH-ANCHOR](lineage.md#mech-anchor), [MECH-ADVISORY](lineage.md#mech-advisory) |
 | User/workspace hook failures (crash, timeout, invalid JSON) fail open | [limitations.md](limitations.md) |
 
 ## Open platform gaps

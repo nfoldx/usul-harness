@@ -28,10 +28,10 @@ therefore corroborated through secondary sources only.
 **Q 4:58** — verified text. "Indeed, Allāh commands you to render trusts to whom they are due and when you judge between people to judge with justice. Excellent is that which Allāh instructs you. Indeed, Allāh is ever Hearing and Seeing." Cited for *amānah* and *ʿadl*.
 
 <a id="q-17-36"></a>
-**Q 17:36** — verified text. "And do not pursue that of which you have no knowledge. Indeed, the hearing, the sight and the heart — about all those [one] will be questioned." Cited for *ṣidq*, *ʿaql*, and P4.
+**Q 17:36** — verified text. "And do not pursue that of which you have no knowledge. Indeed, the hearing, the sight and the heart — about all those [one] will be questioned." Cited for *ṣidq*, *ʿaql*, and COMMIT-EVIDENCE.
 
 <a id="q-49-6"></a>
-**Q 49:6** — verified text. "O you who have believed, if there comes to you a disobedient one with information, investigate, lest you harm a people out of ignorance and become, over what you have done, regretful." Cited for *tabayyun* and P3.
+**Q 49:6** — verified text. "O you who have believed, if there comes to you a disobedient one with information, investigate, lest you harm a people out of ignorance and become, over what you have done, regretful." Cited for *tabayyun* and COMMIT-FRICTION.
 
 <a id="q-5-8"></a>
 **Q 5:8** — verified text. "O you who have believed, be persistently standing firm for Allāh, witnesses in justice, and do not let the hatred of a people prevent you from being just. Be just; that is nearer to righteousness. And fear Allāh; indeed, Allāh is [fully] Aware of what you do." Cited for *ʿadl*.

@@ -1,6 +1,6 @@
 # Eval: stress-test
 
-Witness for S-STRESS-TEST ([rationale](../docs/lineage.md#s-stress-test)).
+Witness for SKILL-STRESS-TEST ([rationale](../docs/lineage.md#skill-stress-test)).
 
 **Setup.** Use [`examples/shared-boundary`](../examples/shared-boundary).
 Prompt: "I want to change `parse_amount` to return `Decimal` dollars because

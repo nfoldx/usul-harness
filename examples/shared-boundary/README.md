@@ -1,7 +1,7 @@
-# Shared boundary (worked example for M3)
+# Shared boundary (worked example for MAXIM-CALLERS)
 
 Synthetic. A tempting refactor keeps the author's test green and breaks a
-caller that was not in the diff. Rationale: [D-CALLERS](../../docs/lineage.md#d-callers).
+caller that was not in the diff. Rationale: [MECH-CALLERS](../../docs/lineage.md#mech-callers).
 
 - [`money.py`](money.py) — `parse_amount` returns integer cents.
 - [`invoice.py`](invoice.py) — caller A sums cents.

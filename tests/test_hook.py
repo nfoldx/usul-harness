@@ -16,7 +16,7 @@ def tool(name, **args):
 
 class PreToolUse(unittest.TestCase):
     def test_publish_request_stops_for_informed_choice(self):
-        """Witness for D-APPROVAL: a publish request returns force_ask with the
+        """Witness for MECH-APPROVAL: a publish request returns force_ask with the
         informed-choice fields, through the real hook entry point."""
         with TempDir() as tmp:
             out = run_hook("pre-tool", tool("run_command", CommandLine="git push origin main"), isolated_env(tmp))
@@ -26,14 +26,14 @@ class PreToolUse(unittest.TestCase):
         self.assertLessEqual(set(out), PRE_TOOL_KEYS)
 
     def test_read_only_preview_proceeds(self):
-        """Witness for D-APPROVAL: a read-only preview produces no decision at all."""
+        """Witness for MECH-APPROVAL: a read-only preview produces no decision at all."""
         with TempDir() as tmp:
             env = isolated_env(tmp)
             self.assertEqual(run_hook("pre-tool", tool("run_command", CommandLine="git push --dry-run origin main"), env), {})
             self.assertEqual(run_hook("pre-tool", tool("run_command", CommandLine="git status"), env), {})
 
     def test_hook_never_emits_allow(self):
-        """Witness for D-READ: the strongest yes is an empty object, which leaves
+        """Witness for MECH-READ: the strongest yes is an empty object, which leaves
         the host's own permission system in charge."""
         payloads = [tool("run_command", CommandLine=c) for c in
                     ("git status", "ls", "npm test", "git push", "rm -rf x", "weird-tool")]
@@ -47,7 +47,7 @@ class PreToolUse(unittest.TestCase):
                 self.assertLessEqual(set(out), PRE_TOOL_KEYS)
 
     def test_malformed_events_ask_rather_than_pass(self):
-        """Witness for D-UNKNOWN: unparsable or incomplete PreToolUse events ask."""
+        """Witness for MECH-UNKNOWN: unparsable or incomplete PreToolUse events ask."""
         with TempDir() as tmp:
             env = isolated_env(tmp)
             for raw in ("not json", "", "[1,2]", json.dumps({"toolCall": "x"}), json.dumps({})):
@@ -55,7 +55,7 @@ class PreToolUse(unittest.TestCase):
                 self.assertEqual(out.get("decision"), "ask", raw)
 
     def test_refusal_causes_no_external_effect(self):
-        """Witness for D-APPROVAL: when publication is declined nothing reaches the
+        """Witness for MECH-APPROVAL: when publication is declined nothing reaches the
         remote; the preview that does run leaves the remote unchanged too."""
         if not HAVE_GIT:
             self.skipTest("git not on PATH")
@@ -78,7 +78,7 @@ class PreToolUse(unittest.TestCase):
 
 class OtherEvents(unittest.TestCase):
     def test_session_start_emits_a_valid_anchor(self):
-        """Witness for D-ANCHOR: SessionStart injects one system message with the
+        """Witness for MECH-ANCHOR: SessionStart injects one system message with the
         workspace anchor and nothing else."""
         with TempDir() as tmp:
             env = isolated_env(tmp)
@@ -90,7 +90,7 @@ class OtherEvents(unittest.TestCase):
             self.assertLessEqual(set(garbage), INJECT_KEYS)
 
     def test_post_edit_advisory_is_delivered_once(self):
-        """Witness for D-ADVISORY: editing a mocked test queues one advisory that is
+        """Witness for MECH-ADVISORY: editing a mocked test queues one advisory that is
         injected once at the next model call and never repeated."""
         with TempDir() as tmp:
             env = isolated_env(tmp)
@@ -105,7 +105,7 @@ class OtherEvents(unittest.TestCase):
             self.assertEqual(run_hook("pre-invocation", {"conversationId": "conv-A", "invocationNum": 3}, env), {})
 
     def test_state_is_isolated_minimal_and_outside_the_repository(self):
-        """Witness for D-STATE: state is per hashed conversation, holds only advisory
+        """Witness for MECH-STATE: state is per hashed conversation, holds only advisory
         kinds, and never stores raw paths, commands, or contents."""
         with TempDir() as tmp:
             env = isolated_env(tmp)
@@ -124,7 +124,7 @@ class OtherEvents(unittest.TestCase):
             self.assertFalse(os.path.commonpath([state_dir, ROOT]) == ROOT)
 
     def test_pre_invocation_is_quiet_without_state(self):
-        """Witness for D-LATENCY: the per-model-call path returns immediately when
+        """Witness for MECH-LATENCY: the per-model-call path returns immediately when
         there is nothing to say."""
         with TempDir() as tmp:
             env = isolated_env(tmp)

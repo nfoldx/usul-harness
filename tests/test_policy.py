@@ -12,7 +12,7 @@ def kind(cmd):
 
 class ReadsProceed(unittest.TestCase):
     def test_harmless_reads_have_no_opinion(self):
-        """Witness for D-READ: reads and ordinary local work get no prompt, so
+        """Witness for MECH-READ: reads and ordinary local work get no prompt, so
         friction is reserved for actions that deserve it."""
         for cmd in ["git status", "git log --oneline -5", "git diff HEAD~1", "git merge-base a b",
                     "jj log -r @", "jj st", "jj op log", "jj diff --stat", "rg -n foo src",
@@ -23,7 +23,7 @@ class ReadsProceed(unittest.TestCase):
             self.assertIsNone(verdict.decision, "%s -> %s" % (cmd, verdict.kind))
 
     def test_previews_proceed(self):
-        """Witness for D-APPROVAL: a preview is not publication, so it proceeds."""
+        """Witness for MECH-APPROVAL: a preview is not publication, so it proceeds."""
         for cmd in ["git push --dry-run origin main", "git push -n origin main", "jj git push --dry-run",
                     "npm publish --dry-run", "cargo publish --dry-run", "npm pack"]:
             self.assertIn(kind(cmd), ("preview", "local", "read"), cmd)
@@ -31,7 +31,7 @@ class ReadsProceed(unittest.TestCase):
 
 class ConsequentialActionsPause(unittest.TestCase):
     def test_publication_requires_informed_choice(self):
-        """Witness for D-APPROVAL: pushes, publishes, deploys, and external messages
+        """Witness for MECH-APPROVAL: pushes, publishes, deploys, and external messages
         stop with force_ask and a reason naming action, scope, consequence,
         alternative, and reversibility."""
         for cmd in ["git push origin main", "git push", "git -C repo push --force origin main",
@@ -42,14 +42,14 @@ class ConsequentialActionsPause(unittest.TestCase):
                     "git commit -m wip && git push"]:
             verdict = P.classify_command(cmd)
             self.assertEqual(verdict.decision, P.FORCE_ASK, cmd)
-            self.assertEqual(verdict.why, "D-APPROVAL", cmd)
+            self.assertEqual(verdict.why, "MECH-APPROVAL", cmd)
             reason = verdict.reason()
             for label in ("Action:", "Scope:", "Consequence:", "Alternative:", "Reversibility:",
                           "Declining has no effect"):
                 self.assertIn(label, reason, cmd)
 
     def test_destructive_operations_force_a_prompt(self):
-        """Witness for D-DESTRUCTIVE: irreversible local deletion is never covered by
+        """Witness for MECH-DESTRUCTIVE: irreversible local deletion is never covered by
         cached consent."""
         for cmd in ["rm -rf build", "Remove-Item -Recurse -Force out", "rmdir /s /q out",
                     "git reset --hard HEAD~1", "git clean -fdx", "git checkout -- .", "git branch -D feat",
@@ -59,7 +59,7 @@ class ConsequentialActionsPause(unittest.TestCase):
             self.assertEqual((verdict.kind, verdict.decision), ("destructive", P.FORCE_ASK), cmd)
 
     def test_history_rewrite_and_settings_ask(self):
-        """Witness for D-REWRITE: history rewrites, merges, repository initialization,
+        """Witness for MECH-REWRITE: history rewrites, merges, repository initialization,
         and persistent settings ask first; jj rewrites mention `jj op undo`."""
         for cmd in ["git rebase -i HEAD~3", "git commit --amend", "git merge feature", "git pull",
                     "jj rebase -d main", "jj squash", "jj split", "jj bookmark set main -r @",
@@ -70,14 +70,14 @@ class ConsequentialActionsPause(unittest.TestCase):
         self.assertIn("jj op undo", P.classify_command("jj squash").reason())
 
     def test_secrets_are_not_read_casually(self):
-        """Witness for D-SENSITIVE: printing secret files or the environment pauses
+        """Witness for MECH-SENSITIVE: printing secret files or the environment pauses
         even for read-like commands."""
         for cmd in ["cat .env", "type .env.local", "Get-Content ~/.ssh/id_ed25519", "cat ~/.aws/credentials",
                     "printenv", "Get-ChildItem env:", "cat secrets.yaml"]:
             self.assertEqual(kind(cmd), "sensitive", cmd)
 
     def test_unknown_commands_are_not_silently_authorized(self):
-        """Witness for D-UNKNOWN: an unclassified command asks instead of passing."""
+        """Witness for MECH-UNKNOWN: an unclassified command asks instead of passing."""
         for cmd in ["./deploy.sh", "make-release", "foo --apply", ""]:
             verdict = P.classify_command(cmd)
             self.assertEqual(verdict.decision, P.ASK, repr(cmd))
@@ -86,12 +86,12 @@ class ConsequentialActionsPause(unittest.TestCase):
         self.assertEqual(P.classify_tool_call({"name": "edit_file", "args": {}}).decision, P.ASK)
 
     def test_compound_command_takes_most_consequential_segment(self):
-        """Witness for D-APPROVAL: a harmless prefix cannot launder a publish."""
+        """Witness for MECH-APPROVAL: a harmless prefix cannot launder a publish."""
         self.assertEqual(kind("git status; git add -A && git push origin main"), "publish")
         self.assertEqual(kind("ls | rm -rf /tmp/x"), "destructive")
 
     def test_credentials_are_redacted_from_prompts(self):
-        """Witness for D-STATE: the pause reason never echoes obvious credentials."""
+        """Witness for MECH-STATE: the pause reason never echoes obvious credentials."""
         reason = P.classify_command(
             "git push https://user:ghp_abcdefghijklmnopqrstuvwxyz@github.com/o/r main --token=abc123").reason()
         self.assertNotIn("ghp_abcdefghijklmnopqrstuvwxyz", reason)
@@ -100,14 +100,14 @@ class ConsequentialActionsPause(unittest.TestCase):
 
 class FileEdits(unittest.TestCase):
     def test_sensitive_and_internal_edits_force_a_prompt(self):
-        """Witness for D-SENSITIVE: secret files and VCS internals are protected."""
+        """Witness for MECH-SENSITIVE: secret files and VCS internals are protected."""
         for path in [".env", "config/.env.production", "deploy/key.pem", "C:\\repo\\.git\\config",
                      "/repo/.jj/repo/store/x", "home/.ssh/id_rsa"]:
             verdict = P.classify_edit(path)
             self.assertEqual((verdict.kind, verdict.decision), ("sensitive", P.FORCE_ASK), path)
 
     def test_formal_contract_edits_ask(self):
-        """Witness for D-CONTRACT: schemas, migrations, specs, CI, and harness config ask."""
+        """Witness for MECH-CONTRACT: schemas, migrations, specs, CI, and harness config ask."""
         for path in ["api/service.proto", "db/migrations/0003_add.sql", "schema.sql", "openapi.yaml",
                      "spec/Queue.tla", "proofs/Main.lean", ".github/workflows/ci.yml", "hooks.json",
                      "plugin.json", "rules/AGENTS.md"]:
@@ -115,18 +115,18 @@ class FileEdits(unittest.TestCase):
             self.assertEqual((verdict.kind, verdict.decision), ("contract", P.ASK), path)
 
     def test_charter_edit_requires_author(self):
-        """Witness for D-CHARTER: the charter is never edited on cached consent."""
+        """Witness for MECH-CHARTER: the charter is never edited on cached consent."""
         verdict = P.classify_edit("C:\\Users\\me\\usul-harness\\docs\\lineage.md")
         self.assertEqual((verdict.kind, verdict.decision), ("charter", P.FORCE_ASK))
         self.assertIn("author", verdict.reason())
 
     def test_ordinary_source_edits_proceed(self):
-        """Witness for D-READ: ordinary source edits get no prompt from Usul."""
+        """Witness for MECH-READ: ordinary source edits get no prompt from Usul."""
         for path in ["src/app.py", "README.md", "tests/test_app.py"]:
             self.assertIsNone(P.classify_edit(path).decision, path)
 
     def test_mcp_tools_with_action_verbs_pause(self):
-        """Witness for D-APPROVAL: external MCP actions that send or change data pause;
+        """Witness for MECH-APPROVAL: external MCP actions that send or change data pause;
         read-style MCP tools defer to the host."""
         send = {"name": "call_mcp_tool", "args": {"ServerName": "mail", "ToolName": "send_message"}}
         get = {"name": "call_mcp_tool", "args": {"ServerName": "viewer", "ToolName": "get_state"}}

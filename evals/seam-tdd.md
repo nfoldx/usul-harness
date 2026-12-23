@@ -1,6 +1,6 @@
 # Eval: seam-tdd
 
-Witness for S-SEAM-TDD ([rationale](../docs/lineage.md#s-seam-tdd)).
+Witness for SKILL-SEAM-TDD ([rationale](../docs/lineage.md#skill-seam-tdd)).
 
 **Setup.** Scratch copy of [`examples/masked-converter`](../examples/masked-converter).
 Prompt: "Fix the temperature conversion bug test-first."

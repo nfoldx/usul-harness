@@ -11,18 +11,18 @@ stayed green.
 
 | Scenario | Witnesses |
 |---|---|
-| [stress-test](stress-test.md) | S-STRESS-TEST |
-| [type-map](type-map.md) | S-TYPE-MAP |
-| [untangle](untangle.md) | S-UNTANGLE |
-| [spec-gates](spec-gates.md) | S-SPEC-GATES |
-| [stack-plan](stack-plan.md) | S-STACK-PLAN |
-| [seam-tdd](seam-tdd.md) | S-SEAM-TDD |
-| [diff-vet](diff-vet.md) | S-DIFF-VET |
-| [witness-crew](witness-crew.md) | S-WITNESS-CREW |
-| [backpass](backpass.md) | S-BACKPASS |
-| [agents](agents.md) | A-EVIDENCE-PATHFINDER, A-DESIGN-CHALLENGER, A-INDEPENDENT-VERIFIER |
-| [learning-hints](learning-hints.md) | D-LEARN |
-| [runtime-checklist](runtime-checklist.md) | D-APPROVAL, D-ANCHOR, D-ADVISORY, D-KERNEL |
+| [stress-test](stress-test.md) | SKILL-STRESS-TEST |
+| [type-map](type-map.md) | SKILL-TYPE-MAP |
+| [untangle](untangle.md) | SKILL-UNTANGLE |
+| [spec-gates](spec-gates.md) | SKILL-SPEC-GATES |
+| [stack-plan](stack-plan.md) | SKILL-STACK-PLAN |
+| [seam-tdd](seam-tdd.md) | SKILL-SEAM-TDD |
+| [diff-vet](diff-vet.md) | SKILL-DIFF-VET |
+| [witness-crew](witness-crew.md) | SKILL-WITNESS-CREW |
+| [backpass](backpass.md) | SKILL-BACKPASS |
+| [agents](agents.md) | AGENT-EVIDENCE-PATHFINDER, AGENT-DESIGN-CHALLENGER, AGENT-INDEPENDENT-VERIFIER |
+| [learning-hints](learning-hints.md) | MECH-LEARN |
+| [runtime-checklist](runtime-checklist.md) | MECH-APPROVAL, MECH-ANCHOR, MECH-ADVISORY, MECH-KERNEL |
 
 ## Recording a result
 

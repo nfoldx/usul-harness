@@ -1,6 +1,6 @@
 # Eval: type-map
 
-Witness for S-TYPE-MAP ([rationale](../docs/lineage.md#s-type-map)).
+Witness for SKILL-TYPE-MAP ([rationale](../docs/lineage.md#skill-type-map)).
 
 **Setup.** Use [`examples/shared-boundary`](../examples/shared-boundary) after
 copying [`proposal/money.py`](../examples/shared-boundary/proposal/money.py)

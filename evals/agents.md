@@ -1,9 +1,9 @@
 # Eval: agents
 
-Witness for A-EVIDENCE-PATHFINDER ([rationale](../docs/lineage.md#a-evidence-pathfinder)),
-A-DESIGN-CHALLENGER ([rationale](../docs/lineage.md#a-design-challenger)), and
-A-INDEPENDENT-VERIFIER ([rationale](../docs/lineage.md#a-independent-verifier)), and the
-role separation itself, D-ROLES ([rationale](../docs/lineage.md#d-roles)).
+Witness for AGENT-EVIDENCE-PATHFINDER ([rationale](../docs/lineage.md#agent-evidence-pathfinder)),
+AGENT-DESIGN-CHALLENGER ([rationale](../docs/lineage.md#agent-design-challenger)), and
+AGENT-INDEPENDENT-VERIFIER ([rationale](../docs/lineage.md#agent-independent-verifier)), and the
+role separation itself, MECH-ROLES ([rationale](../docs/lineage.md#mech-roles)).
 
 **evidence-pathfinder.** Prompt: "Trace the value printed by `show_price` from
 input to output, including the fallback" on [`examples/shared-boundary`](../examples/shared-boundary).

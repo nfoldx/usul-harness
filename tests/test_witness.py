@@ -1,4 +1,4 @@
-"""Worked examples: the masked converter (P4) and the tempting refactor (M3)."""
+"""Worked examples: the masked converter (COMMIT-EVIDENCE) and the tempting refactor (MAXIM-CALLERS)."""
 
 import io
 import os
@@ -36,7 +36,7 @@ def witness(argv):
 
 class MaskedConverter(unittest.TestCase):
     def test_masked_converter_end_to_end(self):
-        """Witness for D-MOCK: a green test that mocks the converter is exposed by two
+        """Witness for MECH-MOCK: a green test that mocks the converter is exposed by two
         independent checks (static and runtime), and the real-boundary test that
         resolves it fails on the defect and passes once it is fixed."""
         with TempDir() as tmp:
@@ -61,7 +61,7 @@ class MaskedConverter(unittest.TestCase):
             self.assertGreater(usul_witness.exercise("converter.c_to_f", proj, "tests")["real_calls"], 0)
 
     def test_fixed_point_is_a_shallow_assertion(self):
-        """Witness for D-MOCK: -40 is a fixed point of both the defective and the
+        """Witness for MECH-MOCK: -40 is a fixed point of both the defective and the
         correct formula, so asserting only that value cannot tell them apart."""
         defective = lambda c: (c - 32) * 5 / 9
         correct = lambda c: c * 9 / 5 + 32
@@ -69,7 +69,7 @@ class MaskedConverter(unittest.TestCase):
         self.assertNotAlmostEqual(defective(100), correct(100))
 
     def test_zero_matches_names_query_and_scope(self):
-        """Witness for D-MOCK: absence is reported as scoped negative evidence."""
+        """Witness for MECH-MOCK: absence is reported as scoped negative evidence."""
         with TempDir() as tmp:
             proj = copy_example("masked-converter", tmp)
             code, out = witness(["mock-scan", "--target", "converter.k_to_f", "--tests", os.path.join(proj, "tests")])
@@ -80,7 +80,7 @@ class MaskedConverter(unittest.TestCase):
 
 class TemptingRefactor(unittest.TestCase):
     def test_refactor_that_breaks_another_caller(self):
-        """Witness for D-CALLERS: the caller scan finds both consumers before the
+        """Witness for MECH-CALLERS: the caller scan finds both consumers before the
         change; applying the 'simplifying' refactor keeps the author's test green
         and breaks the caller that was not in the diff."""
         with TempDir() as tmp:
@@ -98,7 +98,7 @@ class TemptingRefactor(unittest.TestCase):
             self.assertNotIn("test_total_in_cents", out.split("Ran ")[0].replace("ok", ""))
 
     def test_callers_zero_matches_are_scoped(self):
-        """Witness for D-CALLERS: no call sites is reported with query and scope,
+        """Witness for MECH-CALLERS: no call sites is reported with query and scope,
         and says what was not searched."""
         with TempDir() as tmp:
             proj = copy_example("shared-boundary", tmp)

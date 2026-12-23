@@ -1,8 +1,8 @@
-# Masked converter (worked example for P4)
+# Masked converter (worked example for COMMIT-EVIDENCE)
 
 Synthetic. Shows how a passing test can conceal a broken contract, and what
 evidence resolves it. Rationale and full walk-through:
-[D-MOCK](../../docs/lineage.md#d-mock).
+[MECH-MOCK](../../docs/lineage.md#mech-mock).
 
 - [`converter.py`](converter.py) — `c_to_f` is defective: it applies the
   Fahrenheit-to-Celsius formula.

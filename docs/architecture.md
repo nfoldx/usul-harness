@@ -20,10 +20,10 @@ flowchart LR
 
 | Event | Handler | Output | Mechanism |
 |---|---|---|---|
-| SessionStart | `session_start` | one system message (anchor) | [D-ANCHOR](lineage.md#d-anchor) |
-| PreToolUse (shell, edit, MCP tools) | `pre_tool` → `classify_tool_call` | `{}` or `ask` / `force_ask` + reason | [D-APPROVAL](lineage.md#d-approval) and siblings |
-| PostToolUse (edit tools) | `post_tool` | `{}`; records an advisory kind | [D-ADVISORY](lineage.md#d-advisory) |
-| PreInvocation | `pre_invocation` | `{}` or one advisory message, once | [D-ADVISORY](lineage.md#d-advisory) |
+| SessionStart | `session_start` | one system message (anchor) | [MECH-ANCHOR](lineage.md#mech-anchor) |
+| PreToolUse (shell, edit, MCP tools) | `pre_tool` → `classify_tool_call` | `{}` or `ask` / `force_ask` + reason | [MECH-APPROVAL](lineage.md#mech-approval) and siblings |
+| PostToolUse (edit tools) | `post_tool` | `{}`; records an advisory kind | [MECH-ADVISORY](lineage.md#mech-advisory) |
+| PreInvocation | `pre_invocation` | `{}` or one advisory message, once | [MECH-ADVISORY](lineage.md#mech-advisory) |
 
 Design rules for hooks:
 

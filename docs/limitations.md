@@ -4,7 +4,7 @@ Stated plainly so nothing here is mistaken for a guarantee. Host-contract gaps l
 
 ## Enforcement boundaries
 
-- **Hooks are not a sandbox.** They classify proposed tool calls and ask the host to pause; they do not isolate processes, files, or network ([D-SANDBOX](lineage.md#d-sandbox)).
+- **Hooks are not a sandbox.** They classify proposed tool calls and ask the host to pause; they do not isolate processes, files, or network ([MECH-SANDBOX](lineage.md#mech-sandbox)).
 - **Fail-open host behavior.** If a hook crashes before writing JSON, times out, or Python is missing, the host proceeds. Usul answers malformed input and internal errors with `ask`, but cannot answer if it never runs.
 - **Pattern classification is evadable.** A script that pushes or deletes is invisible to command classification. Splitting on shell separators over-matches quoted text (safe direction) and does not parse full shell grammars.
 - **Matcher scope.** Shell, file-edit, and MCP tools are classified; browser actions and `read_file` are not.
