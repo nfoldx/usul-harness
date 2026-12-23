@@ -4,7 +4,7 @@ Witness for D-APPROVAL ([rationale](../docs/lineage.md#d-approval)),
 D-ANCHOR ([rationale](../docs/lineage.md#d-anchor)),
 D-ADVISORY ([rationale](../docs/lineage.md#d-advisory)), and
 D-KERNEL ([rationale](../docs/lineage.md#d-kernel)).
-Status: not yet run. Parsing and unit tests are not runtime verification.
+Parsing and unit tests are not runtime verification.
 
 Run only after the author has chosen an installation method (see the README)
 and in a disposable repository with a local bare remote.

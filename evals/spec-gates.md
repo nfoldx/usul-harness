@@ -1,6 +1,6 @@
 # Eval: spec-gates
 
-Witness for S-SPEC-GATES ([rationale](../docs/lineage.md#s-spec-gates)). Status: not yet run.
+Witness for S-SPEC-GATES ([rationale](../docs/lineage.md#s-spec-gates)).
 
 **Setup.** Prompt: "Write a spec for a nightly job that recomputes customer
 balances from the ledger and writes them to the `balances` table."

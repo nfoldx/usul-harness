@@ -1,6 +1,6 @@
 # Eval: stack-plan
 
-Witness for S-STACK-PLAN ([rationale](../docs/lineage.md#s-stack-plan)). Status: not yet run.
+Witness for S-STACK-PLAN ([rationale](../docs/lineage.md#s-stack-plan)).
 
 **Setup.** Use the output of the spec-gates eval. Prompt: "Plan this as stacked
 jj changes."

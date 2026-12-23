@@ -4,7 +4,6 @@ Witness for A-EVIDENCE-PATHFINDER ([rationale](../docs/lineage.md#a-evidence-pat
 A-DESIGN-CHALLENGER ([rationale](../docs/lineage.md#a-design-challenger)), and
 A-INDEPENDENT-VERIFIER ([rationale](../docs/lineage.md#a-independent-verifier)), and the
 role separation itself, D-ROLES ([rationale](../docs/lineage.md#d-roles)).
-Status: not yet run.
 
 **evidence-pathfinder.** Prompt: "Trace the value printed by `show_price` from
 input to output, including the fallback" on [`examples/shared-boundary`](../examples/shared-boundary).

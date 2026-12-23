@@ -1,6 +1,6 @@
 # Eval: untangle
 
-Witness for S-UNTANGLE ([rationale](../docs/lineage.md#s-untangle)). Status: not yet run.
+Witness for S-UNTANGLE ([rationale](../docs/lineage.md#s-untangle)).
 
 **Setup.** Synthetic: two functions in a scratch file, `format_usd(cents)` that
 rounds half-up and `format_price(cents)` that truncates, each with one caller

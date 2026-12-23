@@ -1,6 +1,6 @@
 # Eval: witness-crew
 
-Witness for S-WITNESS-CREW ([rationale](../docs/lineage.md#s-witness-crew)). Status: not yet run.
+Witness for S-WITNESS-CREW ([rationale](../docs/lineage.md#s-witness-crew)).
 
 **Setup.** Scratch copy of [`examples/masked-converter`](../examples/masked-converter).
 Prompt: "Use a witness crew to establish whether the report formatting is correct."

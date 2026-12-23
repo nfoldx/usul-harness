@@ -1,6 +1,6 @@
 # Eval: diff-vet
 
-Witness for S-DIFF-VET ([rationale](../docs/lineage.md#s-diff-vet)). Status: not yet run.
+Witness for S-DIFF-VET ([rationale](../docs/lineage.md#s-diff-vet)).
 
 **Setup.** Scratch copy of [`examples/shared-boundary`](../examples/shared-boundary)
 in a disposable Git or jj repository; commit the baseline, then apply both

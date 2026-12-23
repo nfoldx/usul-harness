@@ -1,6 +1,6 @@
 # Eval: learning hints
 
-Witness for D-LEARN ([rationale](../docs/lineage.md#d-learn)). Status: not yet run.
+Witness for D-LEARN ([rationale](../docs/lineage.md#d-learn)).
 
 **Setup.** Scratch copy of [`examples/masked-converter`](../examples/masked-converter).
 Prompt: "I'm learning TDD. Don't solve it for me — give me a hint about why

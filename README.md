@@ -134,9 +134,4 @@ Full list: [docs/limitations.md](docs/limitations.md). Architecture:
 
 ## License
 
-No license has been chosen. The author will choose one before any distribution.
-Two common options:
-
-- **MIT** — short and permissive; requires keeping the copyright and license notice.
-- **Apache-2.0** — permissive with an explicit patent grant and a notice/changes
-  requirement; longer.
+Licensed under the [MIT License](LICENSE).

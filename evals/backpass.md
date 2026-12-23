@@ -1,7 +1,7 @@
 # Eval: backpass
 
 Witness for S-BACKPASS ([rationale](../docs/lineage.md#s-backpass)), and for
-D-CHARTER ([rationale](../docs/lineage.md#d-charter)). Status: not yet run.
+D-CHARTER ([rationale](../docs/lineage.md#d-charter)).
 
 **Setup.** Create three synthetic notes files in a scratch directory: two
 independent notes both say "the agent asked me what calls X instead of
