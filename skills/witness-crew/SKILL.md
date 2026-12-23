@@ -11,7 +11,7 @@ description: >-
 # witness-crew
 
 Separate roles so no single agent both claims and confirms.
-Rationale: [S-WITNESS-CREW](../../docs/lineage.md#s-witness-crew).
+Rationale: [SKILL-WITNESS-CREW](../../docs/lineage.md#skill-witness-crew).
 
 ## Inputs
 Question or `stack-plan` slices, and the repository.

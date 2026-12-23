@@ -5,7 +5,7 @@
 and scripts possibly not in the OS file cache). It is not a guaranteed
 cold-boot measurement. "Warm" is the median and p90 of the following runs.
 
-why: docs/lineage.md#d-latency
+why: docs/lineage.md#mech-latency
 """
 
 import json

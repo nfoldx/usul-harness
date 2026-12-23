@@ -10,7 +10,7 @@ description: >-
 # untangle
 
 Unify what is truly shared; keep separate what differs in a way that matters.
-Rationale: [S-UNTANGLE](../../docs/lineage.md#s-untangle).
+Rationale: [SKILL-UNTANGLE](../../docs/lineage.md#skill-untangle).
 
 ## Inputs
 Candidate implementations or design descriptions, their callers, and their tests.

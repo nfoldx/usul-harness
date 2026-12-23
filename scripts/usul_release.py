@@ -8,7 +8,7 @@ publish, push, or tag command. Publication stays a human act.
 It makes no network calls: "ahead/behind" is computed from remote-tracking refs
 recorded at the last fetch, and the preview says so.
 
-why: docs/lineage.md#d-release
+why: docs/lineage.md#mech-release
 """
 
 import argparse

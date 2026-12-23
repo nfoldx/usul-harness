@@ -13,8 +13,8 @@
 The tool reports observations. It does not decide whether a mock is
 appropriate; a test double is a design choice, not a moral failing.
 
-why: docs/lineage.md#d-mock
-why: docs/lineage.md#d-callers
+why: docs/lineage.md#mech-mock
+why: docs/lineage.md#mech-callers
 """
 
 import argparse

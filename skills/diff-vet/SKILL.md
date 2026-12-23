@@ -11,17 +11,17 @@ description: >-
 # diff-vet
 
 Check that the change serves its callers and harms nothing else.
-Rationale: [S-DIFF-VET](../../docs/lineage.md#s-diff-vet).
+Rationale: [SKILL-DIFF-VET](../../docs/lineage.md#skill-diff-vet).
 
 ## Inputs
 Diff obtained without rewriting state (`jj diff -r <rev>` / `jj log`, or `git diff` / `git diff <base>...HEAD`) and stated intent.
 
 ## Steps
-1. **Intent (M1):** Compare stated purpose with actual behavior.
+1. **Intent (MAXIM-INTENT):** Compare stated purpose with actual behavior.
 2. **Defect hunt** (describe observed behavior): Cross-Path Overwrite, View Drift, Hollow Mock, Shallow Assertion, Broken Predicate, Unwired Gap, Symptom Bloat.
-3. **Collateral (M3):** Check callers of every changed shared boundary (`usul_witness.py callers`).
-4. **Derived state (M4):** Check caches, projections, or defaults overwriting authoritative values.
-5. **Prerequisites (M5):** migrations, rollback, dependencies, docs.
+3. **Collateral (MAXIM-CALLERS):** Check callers of every changed shared boundary (`usul_witness.py callers`).
+4. **Derived state (MAXIM-DERIVED):** Check caches, projections, or defaults overwriting authoritative values.
+5. **Prerequisites (MAXIM-PREREQS):** migrations, rollback, dependencies, docs.
 6. Run the repo's tests; report exact commands and results.
 
 ## Output

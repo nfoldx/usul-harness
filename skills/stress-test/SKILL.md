@@ -10,7 +10,7 @@ description: >-
 # stress-test
 
 Ground assumptions in reality first; ask the human only what the code cannot answer.
-Rationale: [S-STRESS-TEST](../../docs/lineage.md#s-stress-test).
+Rationale: [SKILL-STRESS-TEST](../../docs/lineage.md#skill-stress-test).
 
 ## Inputs
 Proposal text or file, repository, stated constraints.

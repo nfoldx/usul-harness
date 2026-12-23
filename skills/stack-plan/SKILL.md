@@ -10,7 +10,7 @@ description: >-
 # stack-plan
 
 Partition work so every step is whole, ordered, and checkable.
-Rationale: [S-STACK-PLAN](../../docs/lineage.md#s-stack-plan).
+Rationale: [SKILL-STACK-PLAN](../../docs/lineage.md#skill-stack-plan).
 
 ## Inputs
 Approved spec (ideally from `spec-gates`), repository, and test runners.
@@ -19,7 +19,7 @@ Approved spec (ideally from `spec-gates`), repository, and test runners.
 1. Map paths as Origin → Routing → Transform → Sink.
 2. Cut into end-to-end slices (no type-only slices without a caller), each with its own tests and leaving the system working.
 3. Order by dependency; mark parallel-safe slices with disjoint write sets.
-4. List prerequisites (M5) and a runnable verification command per slice.
+4. List prerequisites (MAXIM-PREREQS) and a runnable verification command per slice.
 5. Map to the VCS (`jj new` per slice or one Git commit/branch per slice). Present the plan; create or push nothing.
 
 ## Output

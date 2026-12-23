@@ -15,11 +15,11 @@ Invariants:
   * State holds only advisory kinds per hashed conversation id; never raw
     commands, file paths, file contents, or transcripts.
 
-why: docs/lineage.md#d-approval
-why: docs/lineage.md#d-unknown
-why: docs/lineage.md#d-anchor
-why: docs/lineage.md#d-advisory
-why: docs/lineage.md#d-state
+why: docs/lineage.md#mech-approval
+why: docs/lineage.md#mech-unknown
+why: docs/lineage.md#mech-anchor
+why: docs/lineage.md#mech-advisory
+why: docs/lineage.md#mech-state
 """
 
 import json
@@ -58,7 +58,7 @@ def _read_event():
 
 
 # --------------------------------------------------------------------- state
-# why: docs/lineage.md#d-state
+# why: docs/lineage.md#mech-state
 
 def state_dir():
     for key in ("USUL_STATE_DIR", "PLUGIN_DATA"):
@@ -123,7 +123,7 @@ def prune_state(now=None):
 # -------------------------------------------------------------------- events
 
 def session_start(event):
-    """why: docs/lineage.md#d-anchor"""
+    """why: docs/lineage.md#mech-anchor"""
     import usul_vcs
     event = event or {}
     paths = event.get("workspacePaths") or []
@@ -134,11 +134,11 @@ def session_start(event):
 
 
 def pre_tool(event):
-    """why: docs/lineage.md#d-approval"""
+    """why: docs/lineage.md#mech-approval"""
     if event is None:
         return {"decision": "ask",
                 "reason": "Usul pause (unknown). The tool event could not be parsed, so Usul cannot "
-                          "tell what this action changes. Declining has no effect. [D-UNKNOWN]"}
+                          "tell what this action changes. Declining has no effect. [MECH-UNKNOWN]"}
     import usul_policy
     verdict = usul_policy.classify_tool_call(event.get("toolCall"))
     if verdict.decision is None:
@@ -175,7 +175,7 @@ def _advisory_kinds(tool_call):
 def post_tool(event):
     """Record advisory kinds only; the native PostToolUse contract can replace
     a tool result but cannot append to it, so delivery happens at PreInvocation.
-    why: docs/lineage.md#d-advisory"""
+    why: docs/lineage.md#mech-advisory"""
     if not event or event.get("error"):
         return {}
     kinds = _advisory_kinds(event.get("toolCall"))
@@ -192,7 +192,7 @@ def post_tool(event):
 
 def pre_invocation(event):
     """Deliver each advisory kind at most once per conversation.
-    why: docs/lineage.md#d-advisory"""
+    why: docs/lineage.md#mech-advisory"""
     if not event or not event.get("conversationId"):
         return {}
     conv = event["conversationId"]
@@ -203,7 +203,7 @@ def pre_invocation(event):
         return {}
     root = os.environ.get("PLUGIN_ROOT") or os.path.dirname(HERE)
     text = "Usul advisory: " + " ".join(ADVISORIES[k].format(root=root) for k in sorted(state["pending"]))
-    text += " [D-ADVISORY]"
+    text += " [MECH-ADVISORY]"
     state["delivered"].extend(state["pending"])
     state["pending"] = []
     save_state(conv, state)
@@ -226,7 +226,7 @@ def main(argv):
         out = handler(event) if handler else {}
     except Exception:  # a hook must always answer with valid JSON
         out = ({"decision": "ask", "reason": "Usul pause (unknown). The Usul hook hit an internal "
-                "error while classifying this action. Declining has no effect. [D-UNKNOWN]"}
+                "error while classifying this action. Declining has no effect. [MECH-UNKNOWN]"}
                if name == "pre-tool" else {})
     sys.stdout.write(json.dumps(out))
     sys.stdout.flush()

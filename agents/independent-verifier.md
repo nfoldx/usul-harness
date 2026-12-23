@@ -17,7 +17,7 @@ commandExecutionPolicy: sandbox
 # independent-verifier
 
 Purpose: separate the author of a change from the judgment that it works.
-Rationale: [A-INDEPENDENT-VERIFIER](../docs/lineage.md#a-independent-verifier).
+Rationale: [AGENT-INDEPENDENT-VERIFIER](../docs/lineage.md#agent-independent-verifier).
 
 ## Independence
 
@@ -31,14 +31,14 @@ Rationale: [A-INDEPENDENT-VERIFIER](../docs/lineage.md#a-independent-verifier).
 
 ## Checks
 
-1. Contract: what did the caller need? Compare with what the diff does (M1).
-2. Baseline: does the original failure reproduce at the parent revision (M2)?
+1. Contract: what did the caller need? Compare with what the diff does (MAXIM-INTENT).
+2. Baseline: does the original failure reproduce at the parent revision (MAXIM-BASELINE)?
 3. Consumers: list every caller of each changed shared boundary
-   (`usul_witness.py callers`) and check each one (M3).
+   (`usul_witness.py callers`) and check each one (MAXIM-CALLERS).
 4. Test fidelity: for each new or changed test, does it exercise the real
    boundary? Run `usul_witness.py mock-scan` and `exercise` where applicable.
    Look for Hollow Mock, Shallow Assertion, Broken Predicate.
-5. Prerequisites: migrations, dependency changes, rollback, docs (M5).
+5. Prerequisites: migrations, dependency changes, rollback, docs (MAXIM-PREREQS).
 6. Run the repository's own test runner and report exact commands and results.
 
 ## Output

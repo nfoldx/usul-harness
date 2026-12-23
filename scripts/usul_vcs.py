@@ -8,8 +8,8 @@ Read-only by construction:
 The cost is that jj reports the working copy as of its last snapshot; the
 anchor says so instead of hiding it.
 
-why: docs/lineage.md#d-vcs
-why: docs/lineage.md#d-anchor
+why: docs/lineage.md#mech-vcs
+why: docs/lineage.md#mech-anchor
 """
 
 import os

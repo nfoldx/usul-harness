@@ -11,7 +11,7 @@ description: >-
 # spec-gates
 
 A testable contract: what must never break, what must work, and how each change is gated.
-Rationale: [S-SPEC-GATES](../../docs/lineage.md#s-spec-gates).
+Rationale: [SKILL-SPEC-GATES](../../docs/lineage.md#skill-spec-gates).
 
 ## Inputs
 Requirements, relevant code, and `type-map` definitions where available.
@@ -20,7 +20,7 @@ Requirements, relevant code, and `type-map` definitions where available.
 1. **Tiers:** HARD INVARIANTS (safety, integrity, confidentiality, data loss, failure boundaries), CORE GOALS, POLISH. A lower tier never justifies breaking a higher one.
 2. **Gates:** For each state transition, specify trigger, precondition, blocker, and bounded fallback (with retry/time limits).
 3. **Downstream harm:** One pre-mortem line per gate (e.g., default overwrite, retry storm, duplicate notification); add a gate/invariant to prevent it.
-4. **Prerequisites (M5):** migrations, flags, rollback, observability, tests.
+4. **Prerequisites (MAXIM-PREREQS):** migrations, flags, rollback, observability, tests.
 5. **Acceptance:** Real-boundary test ideas per invariant/goal, including absent and boundary cases.
 
 ## Output

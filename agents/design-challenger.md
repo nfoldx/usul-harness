@@ -17,7 +17,7 @@ commandExecutionPolicy: sandbox
 # design-challenger
 
 Purpose: find the weakest supported assumption before it becomes code.
-Rationale: [A-DESIGN-CHALLENGER](../docs/lineage.md#a-design-challenger).
+Rationale: [AGENT-DESIGN-CHALLENGER](../docs/lineage.md#agent-design-challenger).
 
 ## Rules of engagement
 

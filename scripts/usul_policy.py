@@ -6,15 +6,15 @@ or a consequential action that deserves an informed human choice.
 The classifier never authorizes anything. Its strongest "yes" is *no opinion*,
 which defers to the host's own permission system.
 
-why: docs/lineage.md#d-read
-why: docs/lineage.md#d-approval
-why: docs/lineage.md#d-destructive
-why: docs/lineage.md#d-rewrite
-why: docs/lineage.md#d-sensitive
-why: docs/lineage.md#d-contract
-why: docs/lineage.md#d-charter
-why: docs/lineage.md#d-unknown
-why: docs/lineage.md#d-state   (credential redaction in pause reasons)
+why: docs/lineage.md#mech-read
+why: docs/lineage.md#mech-approval
+why: docs/lineage.md#mech-destructive
+why: docs/lineage.md#mech-rewrite
+why: docs/lineage.md#mech-sensitive
+why: docs/lineage.md#mech-contract
+why: docs/lineage.md#mech-charter
+why: docs/lineage.md#mech-unknown
+why: docs/lineage.md#mech-state   (credential redaction in pause reasons)
 """
 
 import re
@@ -96,12 +96,12 @@ PUBLISH_REVERSIBILITY = ("hard to reverse once others have seen or fetched it; "
 
 COMMAND_RULES = (
     # --- external effects: publication, pushes, shared merges, deploys ---
-    Rule(GIT + r"push\b", "publish", "D-APPROVAL",
+    Rule(GIT + r"push\b", "publish", "MECH-APPROVAL",
          "makes local commits or ref changes visible on a shared remote and may trigger CI or deploys",
          "preview with the same command plus --dry-run, or inspect `git log @{u}..HEAD`",
          PUBLISH_REVERSIBILITY + "; a force push also overwrites remote history",
          exempt=DRY_RUN),
-    Rule(JJ + r"git\s+push\b", "publish", "D-APPROVAL",
+    Rule(JJ + r"git\s+push\b", "publish", "MECH-APPROVAL",
          "pushes jj bookmarks to a shared Git remote",
          "preview with `jj git push --dry-run`",
          PUBLISH_REVERSIBILITY, exempt=DRY_RUN),
@@ -109,13 +109,13 @@ COMMAND_RULES = (
          r"release\s+(?:create|upload|edit|delete)|repo\s+(?:create|delete|edit|rename|archive)|"
          r"issue\s+(?:create|comment|close|edit|delete)|gist\s+create|workflow\s+run|"
          r"api\b.*(?:-X|--method)\s*(?:POST|PUT|PATCH|DELETE))\b",
-         "publish", "D-APPROVAL",
+         "publish", "MECH-APPROVAL",
          "creates or changes content on GitHub that other people can see",
          "draft locally first, or use the read-only `gh ... view` / `gh ... list` form",
          PUBLISH_REVERSIBILITY),
     Rule(r"\b(?:npm|yarn|pnpm|poetry|uv|flit|vsce|ovsx)\s+publish\b|\btwine\s+upload\b|"
          r"\bcargo\s+publish\b|\bgem\s+push\b|\bdocker\s+push\b|\bdotnet\s+nuget\s+push\b",
-         "publish", "D-APPROVAL",
+         "publish", "MECH-APPROVAL",
          "publishes a package or image to a public or shared registry",
          "build and inspect the artifact locally (e.g. `npm pack`, `cargo package`) or add --dry-run",
          "registries often forbid re-publishing a version; yanking does not erase copies",
@@ -124,7 +124,7 @@ COMMAND_RULES = (
          r"\bterraform\s+(?:apply|destroy)\b|\bkubectl\s+(?:apply|delete|create|replace|patch|scale|rollout|drain)\b|"
          r"\bhelm\s+(?:install|upgrade|uninstall|delete|rollback)\b|"
          r"\b(?:aws|gcloud|az)\b[^\n]*\b(?:deploy|create|delete|update|put|cp|sync|rm|mv)\b",
-         "publish", "D-APPROVAL",
+         "publish", "MECH-APPROVAL",
          "changes shared infrastructure or a running service",
          "use the planning form (`terraform plan`, `kubectl diff`, `helm diff`) and review it",
          "depends on the service; some changes are irreversible"),
@@ -132,12 +132,12 @@ COMMAND_RULES = (
          r"\s-d\s|\s--data|\s-F\s|--form|--upload-file|-T\s)|"
          r"\b(?:Invoke-WebRequest|Invoke-RestMethod|iwr|irm)\b[^\n]*(?:-Method\s+(?:Post|Put|Patch|Delete)|-Body\b|-InFile\b)|"
          r"\bwget\b[^\n]*--post|\bSend-MailMessage\b|\bsendmail\b|\bmail\s+-s\b",
-         "external", "D-APPROVAL",
+         "external", "MECH-APPROVAL",
          "sends data to an external service or person",
          "print the request locally and review the payload first",
          "a sent message or request cannot be recalled"),
     Rule(r"(?:^|\s)(?:ssh|scp|sftp)\s|\brsync\b[^\n]*\s\S+:\S*",
-         "external", "D-APPROVAL",
+         "external", "MECH-APPROVAL",
          "acts on or copies data to a remote machine",
          "describe the remote action and run a read-only check first",
          "remote effects are outside local version control"),
@@ -145,27 +145,27 @@ COMMAND_RULES = (
     # --- destructive local operations ---
     Rule(r"\brm\s+(?:-\w*[rRf]\w*|--recursive|--force)\b|"
          r"\b(?:Remove-Item|ri|rm|del|erase|rd|rmdir)\b[^\n]*(?:-Recurse|-Force|\s/s\b|\s/q\b)",
-         "destructive", "D-DESTRUCTIVE",
+         "destructive", "MECH-DESTRUCTIVE",
          "recursively or forcibly deletes files",
          "list the targets first (e.g. `ls`/`Get-ChildItem`) or move them aside",
          "untracked or ignored files cannot be recovered from version control"),
     Rule(GIT + r"(?:reset\s+--hard|clean\s+-\w*f|checkout\s+(?:--\s+)?\.(?:\s|$)|"
          r"restore\s+(?!--staged)(?:--worktree\s+)?\S|branch\s+-D\b|stash\s+(?:drop|clear)|"
          r"filter-(?:branch|repo)|reflog\s+expire|update-ref\s+-d|gc\b[^\n]*--prune)",
-         "destructive", "D-DESTRUCTIVE",
+         "destructive", "MECH-DESTRUCTIVE",
          "discards uncommitted work or deletes Git history references",
          "inspect with `git status` / `git stash list` first, or stash instead of discarding",
          "uncommitted changes discarded this way are generally unrecoverable"),
     Rule(JJ + r"(?:abandon|restore|op\s+(?:restore|abandon)|operation\s+(?:restore|abandon)|"
          r"bookmark\s+(?:delete|forget)|b\s+(?:d|delete|forget))\b",
-         "destructive", "D-DESTRUCTIVE",
+         "destructive", "MECH-DESTRUCTIVE",
          "abandons changes, restores file contents, or edits the operation log",
          "inspect with `jj log` / `jj diff` first",
          "usually reversible with `jj op undo`, except after `jj op abandon`"),
     Rule(r"\bDROP\s+(?:TABLE|DATABASE|SCHEMA)\b|\bTRUNCATE\s+TABLE\b|"
          r"\bDELETE\s+FROM\s+\w+\s*(?:;|$|\")|\bmkfs\b|\bformat\s+[a-z]:|\bdd\s+if=|"
          r"\bshred\b|\bdiskpart\b|\bfind\b[^\n]*\s-delete\b",
-         "destructive", "D-DESTRUCTIVE",
+         "destructive", "MECH-DESTRUCTIVE",
          "irreversibly removes data",
          "run the equivalent SELECT / listing first and take a backup",
          "irreversible without a backup"),
@@ -173,14 +173,14 @@ COMMAND_RULES = (
     # --- history rewrites, merges, persistent environment and settings ---
     Rule(GIT + r"(?:rebase|commit\b[^\n]*--amend|branch\s+-[fm]\b|tag\s+-[df]\b|"
          r"merge(?![\w-])(?![^\n]*--abort)|pull\b|replace\b)",
-         "rewrite", "D-REWRITE",
+         "rewrite", "MECH-REWRITE",
          "rewrites or merges history in the local repository",
          "inspect with `git log --graph` first; create a backup branch",
          "usually recoverable through `git reflog` until it expires"),
     Rule(JJ + r"(?:rebase|squash|split|absorb|unsquash|diffedit|backout|undo|"
          r"op\s+undo|operation\s+undo|bookmark\s+(?:set|move|create|rename|track|untrack)|"
          r"b\s+(?:s|set|m|move|c|create))\b",
-         "rewrite", "D-REWRITE",
+         "rewrite", "MECH-REWRITE",
          "rewrites jj changes or moves bookmarks that decide what gets pushed",
          "inspect with `jj log` first",
          "reversible with `jj op undo`"),
@@ -190,7 +190,7 @@ COMMAND_RULES = (
             r"\bnpm\s+(?:install|i)\s+(?:-g|--global)\b|\bagy\s+plugin\s+(?:install|uninstall|enable|disable)\b|"
             r"\b(?:winget|choco|scoop|brew|apt|apt-get|dnf|yum)\s+(?:install|uninstall|remove|upgrade)\b|"
             r"\bsetx\b|SetEnvironmentVariable|\breg\s+(?:add|delete)\b"),
-         "rewrite", "D-REWRITE",
+         "rewrite", "MECH-REWRITE",
          "initializes a repository or changes persistent tools, packages, or settings",
          "state the exact change and confirm it is wanted in this project",
          "reversible with effort; may affect other projects on this machine",
@@ -278,15 +278,15 @@ def _first_token(segment):
 def _classify_segment(segment):
     seg = _strip_noise(segment)
     if not seg:
-        return Verdict("read", "D-READ")
+        return Verdict("read", "MECH-READ")
     for rule in COMMAND_RULES:
         if rule.pattern.search(seg):
             if rule.exempt is not None and rule.exempt.search(seg):
-                return Verdict("preview", "D-READ")
+                return Verdict("preview", "MECH-READ")
             return Verdict(rule.kind, rule.why, redact(seg), _scope(seg), rule.consequence,
                            rule.alternative, rule.reversibility)
     if SENSITIVE_PATH.search(seg) or ENV_DUMP.search(seg):
-        return Verdict("sensitive", "D-SENSITIVE", redact(seg), "secret-bearing file or environment",
+        return Verdict("sensitive", "MECH-SENSITIVE", redact(seg), "secret-bearing file or environment",
                        "may expose credentials to the model context or to logs",
                        "reference the variable name without printing its value",
                        "exposed secrets must be rotated; exposure cannot be undone")
@@ -295,25 +295,25 @@ def _classify_segment(segment):
         m = GIT_SUB.match(seg)
         rest = m.group(1) if m else ""
         if GIT_READ.match(rest):
-            return Verdict("read", "D-READ")
+            return Verdict("read", "MECH-READ")
         if GIT_LOCAL.match(rest):
-            return Verdict("local", "D-READ")
+            return Verdict("local", "MECH-READ")
     elif token == "jj":
         m = JJ_SUB.match(seg)
         rest = m.group(1) if m else ""
         if JJ_READ.match(rest):
-            return Verdict("read", "D-READ")
+            return Verdict("read", "MECH-READ")
         if JJ_LOCAL.match(rest):
-            return Verdict("local", "D-READ")
+            return Verdict("local", "MECH-READ")
     elif token == "find" and re.search(r"\s-exec\b", seg):
         pass
     elif PLAN_COMMANDS.match(seg):
-        return Verdict("preview", "D-READ")
+        return Verdict("preview", "MECH-READ")
     elif token in READ_COMMANDS:
-        return Verdict("read", "D-READ")
+        return Verdict("read", "MECH-READ")
     elif token in LOCAL_COMMANDS:
-        return Verdict("local", "D-READ")
-    return Verdict("unknown", "D-UNKNOWN", redact(seg), "", "Usul cannot tell what this command changes",
+        return Verdict("local", "MECH-READ")
+    return Verdict("unknown", "MECH-UNKNOWN", redact(seg), "", "Usul cannot tell what this command changes",
                    "run a known read-only command first, or confirm what this one does",
                    "unknown")
 
@@ -330,7 +330,7 @@ def _scope(seg):
 def classify_command(command_line):
     """Classify a shell command line. Returns the most consequential Verdict."""
     if not isinstance(command_line, str) or not command_line.strip():
-        return Verdict("unknown", "D-UNKNOWN", "(empty or missing command)", "",
+        return Verdict("unknown", "MECH-UNKNOWN", "(empty or missing command)", "",
                        "the tool event did not contain a readable command",
                        "re-issue the command explicitly", "unknown")
     worst = None
@@ -366,33 +366,33 @@ def _norm_path(path):
 def classify_edit(path):
     p = _norm_path(path)
     if REPO_INTERNALS.search(p):
-        return Verdict("sensitive", "D-SENSITIVE", "edit %s" % redact(p, 160), redact(p, 160),
+        return Verdict("sensitive", "MECH-SENSITIVE", "edit %s" % redact(p, 160), redact(p, 160),
                        "writes directly into version-control internals and can corrupt the repository",
                        "use the VCS command that performs this change",
                        "may be unrecoverable")
     if SENSITIVE_PATH.search("/" + p):
-        return Verdict("sensitive", "D-SENSITIVE", "edit %s" % redact(p, 160), redact(p, 160),
+        return Verdict("sensitive", "MECH-SENSITIVE", "edit %s" % redact(p, 160), redact(p, 160),
                        "writes a secret-bearing file; contents may enter the model context or history",
                        "edit it yourself, or use a template such as .env.example",
                        "secrets written into history must be rotated")
     if CHARTER_PATH.search(p):
-        return Verdict("charter", "D-CHARTER", "edit %s" % redact(p, 160), redact(p, 160),
+        return Verdict("charter", "MECH-CHARTER", "edit %s" % redact(p, 160), redact(p, 160),
                        "changes the authorial charter, which only its author may approve",
                        "propose the wording in chat and let the author edit or approve it",
                        "reversible in version control, but silent drift of purpose is the harm")
     if CONTRACT_PATH.search(p):
-        return Verdict("contract", "D-CONTRACT", "edit %s" % redact(p, 160), redact(p, 160),
+        return Verdict("contract", "MECH-CONTRACT", "edit %s" % redact(p, 160), redact(p, 160),
                        "changes a formal contract or harness configuration that other components rely on",
                        "list affected callers and required migrations before editing",
                        "reversible in version control; downstream consumers may already depend on it")
-    return Verdict("local", "D-READ")
+    return Verdict("local", "MECH-READ")
 
 
 def classify_tool_call(tool_call):
     """Entry point used by the PreToolUse hook. `tool_call` is the payload's
     `toolCall` object: {"name": ..., "args": {...}}."""
     if not isinstance(tool_call, dict):
-        return Verdict("unknown", "D-UNKNOWN", "(unreadable tool event)", "",
+        return Verdict("unknown", "MECH-UNKNOWN", "(unreadable tool event)", "",
                        "Usul could not read the proposed action", "retry the action", "unknown")
     name = str(tool_call.get("name") or "")
     args = tool_call.get("args")
@@ -408,15 +408,15 @@ def classify_tool_call(tool_call):
         for key in PATH_KEYS:
             if args.get(key):
                 return classify_edit(args[key])
-        return Verdict("unknown", "D-UNKNOWN", "%s without a path" % name, "",
+        return Verdict("unknown", "MECH-UNKNOWN", "%s without a path" % name, "",
                        "Usul could not determine which file would change",
                        "re-issue the edit with an explicit path", "unknown")
     if lname == "call_mcp_tool" or lname.startswith("mcp_"):
         target = "%s.%s" % (args.get("ServerName", ""), args.get("ToolName", name))
         if MCP_MUTATING.search(str(args.get("ToolName", name))):
-            return Verdict("external", "D-APPROVAL", "MCP tool %s" % redact(target, 120), redact(target, 120),
+            return Verdict("external", "MECH-APPROVAL", "MCP tool %s" % redact(target, 120), redact(target, 120),
                            "an external tool reports an action verb that may change data or notify people",
                            "use a read/list/get tool from the same server first",
                            "depends on the service")
-        return Verdict("read", "D-READ")
-    return Verdict("read", "D-READ")
+        return Verdict("read", "MECH-READ")
+    return Verdict("read", "MECH-READ")

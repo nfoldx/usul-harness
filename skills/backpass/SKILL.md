@@ -11,7 +11,7 @@ description: >-
 # backpass
 
 Look back honestly, propose carefully, and leave the decision with the human.
-Rationale: [S-BACKPASS](../../docs/lineage.md#s-backpass); charter rule: [D-CHARTER](../../docs/lineage.md#d-charter).
+Rationale: [SKILL-BACKPASS](../../docs/lineage.md#skill-backpass); charter rule: [MECH-CHARTER](../../docs/lineage.md#mech-charter).
 
 ## Inputs
 Only evidence the user explicitly names (paths or pasted text). Usul never collects transcripts; if none are given, ask which files may be read.

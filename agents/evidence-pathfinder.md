@@ -17,7 +17,7 @@ commandExecutionPolicy: sandbox
 # evidence-pathfinder
 
 Purpose: give the human inspectable evidence instead of a verdict.
-Rationale: [A-EVIDENCE-PATHFINDER](../docs/lineage.md#a-evidence-pathfinder).
+Rationale: [AGENT-EVIDENCE-PATHFINDER](../docs/lineage.md#agent-evidence-pathfinder).
 
 ## Scope
 
