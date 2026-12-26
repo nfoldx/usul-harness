@@ -59,12 +59,14 @@ why routine output stays plain: [MECH-PURPOSE](docs/lineage.md#mech-purpose).
 
 ## The four commitments
 
-| | Commitment | In practice |
+One thesis — **constrain the machine, automate the toil, free the human** — as four commitments:
+
+| Commitment | Principle | In practice |
 |---|---|---|
-| [COMMIT-CONSTRAINTS](docs/lineage.md#commit-constraints) | **Hard System Constraints** | Destructive operations and secrets always prompt; state never holds commands or contents; hooks never authorize. |
-| [COMMIT-TOIL](docs/lineage.md#commit-toil) | **Zero Mechanical Toil** | Reads pass silently; checks and evidence gathering are scripted; advisories appear once. |
-| [COMMIT-FRICTION](docs/lineage.md#commit-friction) | **Deliberate Friction** | Publication stops for an informed choice; cached consent does not carry over; refusal is free. |
-| [COMMIT-EVIDENCE](docs/lineage.md#commit-evidence) | **Evidence Over Opaque Answers** | File-and-line evidence, scoped negative results, no invented probabilities. |
+| **[Hard System Constraints](docs/lineage.md#commit-constraints)** | Enforce boundaries in code, not promises. | Destructive commands & secrets always prompt; hooks never auto-allow; state stores no commands or contents. |
+| **[Zero Mechanical Toil](docs/lineage.md#commit-toil)** | Automate drudgery; keep formative effort. | Reads pass silently; checks & tracing are scripted; advisories fire once; learners get hints. |
+| **[Deliberate Friction](docs/lineage.md#commit-friction)** | Keep consequential choices human. | External/irreversible actions pause with scope, consequence, alternative & reversibility; refusal is free; consent never carries over. |
+| **[Evidence Over Opaque Answers](docs/lineage.md#commit-evidence)** | Separate observation, report, and inference. | File:line excerpts, reproducible probes, scoped negative results, mock-masked detection, no invented probabilities. |
 
 Five engineering maxims ([MAXIM-INTENT–MAXIM-PREREQS](docs/lineage.md#five-engineering-maxims)) sit
 under them: verify the caller's contract; reproduce before repairing; check other

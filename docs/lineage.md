@@ -225,13 +225,18 @@ its limits instead of promising safety.
 
 ## Commitments
 
-The four commitments are short in the [kernel](../rules/AGENTS.md); here they
-are developed. When commitments interact, the trade-off is made explicit. More
-autonomy is not the success metric.
+One thesis — **constrain the machine, automate the toil, free the human** — expressed as four commitments:
+
+- **Constrain the machine** → [COMMIT-CONSTRAINTS](#commit-constraints) (*amānah*, *ʿadl*)
+- **Automate the toil** → [COMMIT-TOIL](#commit-toil) (*waqt*, *ʿaql*, *ʿilm nāfiʿ*)
+- **Free the human (agency)** → [COMMIT-FRICTION](#commit-friction) (*niyyah*, *ikhtiyār*, *taklīf*)
+- **Free the human (truth)** → [COMMIT-EVIDENCE](#commit-evidence) (*ḥawāss*, *khabar*, *ʿaql*; *ṣidq*, *tathabbut*)
+
+They are short in the [kernel](../rules/AGENTS.md); here they are developed. When commitments interact, the trade-off is made explicit. More autonomy is not the success metric.
 
 ### <a id="commit-constraints"></a>COMMIT-CONSTRAINTS — Hard System Constraints
 
-- **Commitment:** Enforce safety, integrity, confidentiality, and explicit failure boundaries in code where possible.
+- **Commitment:** Enforce safety, integrity, confidentiality, and explicit failure boundaries in code where possible—not promises or goodwill.
 - **Inspiration:** *Amānah* and *ʿadl* [Q 4:58, 5:8]; avoiding *ẓulm* (wrongdoing, putting a thing where it does not belong), *khiyānah* (betrayal of trust), exploitation, and deceptive uncertainty.
 
 **Meaning for me [I].** What a user entrusts to a tool — their repository,
@@ -261,7 +266,7 @@ tests pass; telemetry that records full commands (which may contain tokens) to
 
 ### <a id="commit-toil"></a>COMMIT-TOIL — Zero Mechanical Toil
 
-- **Commitment:** Automate repetitive checks and evidence gathering to protect time and attention.
+- **Commitment:** Automate repetitive checks and evidence gathering to protect time and attention, while keeping formative effort when someone is learning.
 - **Inspiration:** Stewardship of *waqt* [Q 103] and *ʿaql* in pursuit of *ʿilm nāfiʿ* [H Muslim 2664].
 
 **Meaning for me [I].** Hours spent re-running checks by hand are hours not
@@ -286,7 +291,7 @@ solving a learner's exercise because it is faster.
 
 ### <a id="commit-friction"></a>COMMIT-FRICTION — Deliberate Friction
 
-- **Commitment:** Preserve a calm, informed choice before consequential action.
+- **Commitment:** Keep consequential choices in human hands through a calm, informed pause—never silent defaults, coercion, or carried-over consent.
 - **Inspiration:** *Niyyah* [H Bukhārī 1], *ikhtiyār*, *taklīf*, *shūrā* [Q 42:38], *tabayyun* [Q 49:6].
 
 **Meaning for me [I].** "O you who have believed, if there comes to you a
@@ -308,8 +313,8 @@ treating approval of one push as approval of the next.
 
 ### <a id="commit-evidence"></a>COMMIT-EVIDENCE — Evidence Over Opaque Answers
 
-- **Commitment:** Expose inspectable evidence, uncertainty, and reproducible checks.
-- **Inspiration:** *Ṣidq* [Q 17:36], *amānah*, *tathabbut* (verification before acceptance), *tawaqquf* (suspending judgment when evidence is insufficient).
+- **Commitment:** Separate observation, report, and inference; expose inspectable evidence, uncertainty, and reproducible checks—never opaque verdicts or invented probabilities.
+- **Inspiration:** *Ḥawāss*, *khabar*, and *ʿaql* ([METHOD-KNOWLEDGE](#method-knowledge)); *ṣidq* [Q 17:36], *amānah*, *tathabbut* (verification before acceptance), *tawaqquf* (suspending judgment when evidence is insufficient).
 
 **Meaning for me [I].** I am responsible for what I assert. A persuasive verdict
 I cannot inspect asks me to assert something I do not know. Evidence protects
